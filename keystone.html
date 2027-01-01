@@ -108,6 +108,21 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #fallback2d{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#274b63,#0E1420);padding:20px;text-align:center}
 .vignette{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(5,8,14,.55) 100%)}
 .grain{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+#livingRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+#livingRow button{padding:10px 16px;font-size:.92rem}
+#tlBar{position:fixed;z-index:36;left:50%;transform:translateX(-50%);bottom:16px;width:min(920px,96vw);padding:14px 18px}
+#tlBar .tlTop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+#tlBar input[type=range]{width:100%;margin:10px 0 2px}
+#tlStage{font-weight:800;color:var(--brass)}
+#tlBar .tmEnds{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem}
+#tlBar .seg2 button{background:rgba(244,239,230,.08);color:var(--paper);border:1px solid var(--line)}
+#tlBar .seg2 button.on{background:var(--brass);color:#241a08}
+.seg2{display:inline-flex;gap:4px}.seg2 button{padding:8px 13px;font-size:.88rem}.seg2 button.on{background:var(--brass);color:#241a08}
+#previewBanner{position:fixed;z-index:37;top:18px;left:50%;transform:translateX(-50%);padding:10px 18px;display:flex;gap:14px;align-items:center;font-weight:900;letter-spacing:.18em}
+#previewBanner b{color:var(--brass)}
+#insideBar{position:fixed;z-index:37;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 18px;display:flex;gap:14px;align-items:center}
+@media(max-width:760px){#tlBar{bottom:8px;padding:10px 12px}#livingRow button{padding:9px 12px;font-size:.85rem}#previewBanner{top:150px}}
 @media(max-width:760px){
  #landing{align-items:flex-end;padding:14px}#landing .card{padding:24px}
  #stats{bottom:auto;top:158px;left:12px;padding:10px 14px;gap:10px}.ringWrap{width:64px;height:64px}.ringWrap svg{width:64px;height:64px}.ringWrap .pct{font-size:.82rem}#stats .big{font-size:1rem}
@@ -125,18 +140,18 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <div class="vignette" id="vignette"></div><div class="grain" id="grain"></div>
 
 <div id="loader"><svg class="blueprint" viewBox="0 0 420 240"><rect x="110" y="110" width="200" height="110"/><path d="M90 112 L210 30 L330 112"/><rect x="190" y="160" width="42" height="60"/><rect x="132" y="132" width="36" height="36"/><rect x="254" y="132" width="36" height="36"/><circle cx="210" cy="78" r="16"/><path d="M30 220 H390 M60 220 v-40 M360 220 v-40"/></svg>
-<div class="serif" style="font-size:1.6rem">Keystone V3</div><div class="muted" id="loadMsg">Drawing the blueprint…</div><div class="bar"><i id="loadBar"></i></div></div>
+<div class="serif" style="font-size:1.6rem">Keystone V4 · Living Build</div><div class="muted" id="loadMsg">Drawing the blueprint…</div><div class="bar"><i id="loadBar"></i></div></div>
 
 <div id="fallback2d" class="hidden"><h2 class="serif" style="font-size:2rem">Your home, in blueprint</h2>
 <svg width="320" height="220" viewBox="0 0 320 220"><rect x="80" y="100" width="160" height="100" fill="#C8644A"/><path d="M60 102 L160 30 L260 102 Z" fill="#8a4a38"/><rect x="142" y="148" width="36" height="52" fill="#0E1420"/><rect x="98" y="120" width="30" height="30" fill="#E8B464"/><rect x="194" y="120" width="30" height="30" fill="#E8B464"/><rect x="20" y="200" width="280" height="8" fill="#8FB996"/></svg>
 <p class="muted">WebGL is unavailable, so here is the illustrated progress view. Your savings still count.</p><div id="fbPct" class="serif" style="font-size:2.4rem;color:var(--brass)">0%</div></div>
 
 <section id="landing"><div class="card glass">
-<div class="row"><div class="logoMark" id="logoMark"></div><div><div class="eyebrow">Keystone · V3</div><div class="muted" style="font-size:.85rem">A living home for your savings goal — funded-home edition</div></div></div>
+<div class="row"><div class="logoMark" id="logoMark"></div><div><div class="eyebrow">Keystone · V4 Living Build</div><div class="muted" style="font-size:.85rem">A living home for your savings goal — watch the crew build it</div></div></div>
 <h1>Every deposit<br>lays a <em>brick.</em></h1>
 <p>Keystone turns a house savings goal into a living 3D home that builds itself with every deposit — from survey stakes to warm windows and keys at the door.</p>
 <div class="row" style="margin-top:22px"><button id="startBtn">Start my home</button><button id="demoBtn" class="ghost">Try the demo</button></div>
-<div class="chips"><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>10 build stages</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Machine forecast</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></span>AI Foreman</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.5 0-3-2-5.5-3.5-7C14 6 13 4 13 2c-3 2-5 4.5-5 7-1-.5-1.8-1.3-2.3-2.5C4.7 8.2 5 9.6 5 11c0 1-.3 1.8-.8 2.6C3.6 14.7 5 22 12 22Z"/></svg></span>Streaks</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Postcard export</span></div>
+<div class="chips"><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>10 build stages</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Machine forecast</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></span>AI Foreman</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.5 0-3-2-5.5-3.5-7C14 6 13 4 13 2c-3 2-5 4.5-5 7-1-.5-1.8-1.3-2.3-2.5C4.7 8.2 5 9.6 5 11c0 1-.3 1.8-.8 2.6C3.6 14.7 5 22 12 22Z"/></svg></span>Streaks</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Build time-lapse</span></div>
 </div></section>
 
 <section id="onboard" class="hidden"><div class="card glass">
@@ -153,6 +168,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
  <div><div class="lbl">Saved</div><div class="big num" id="savedAmt">—</div><div class="lbl" style="margin-top:6px">Remaining</div><div class="num" id="remainAmt">—</div><div class="lbl" style="margin-top:6px">Estimated keys</div><div class="num" id="etaAmt" style="color:var(--sage);font-weight:700">—</div></div></div>
  <div id="dock" class="glass"><div id="dockRow"><button id="depositBtn"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Add deposit</button>
  <button id="drawerBtn" class="ghost"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Ledger &amp; tools</button></div>
+ <div id="livingRow"><button id="tlBtn" class="ghost">▶ Build time-lapse</button><button id="dreamBtn" class="ghost">Dream Preview</button><button id="walkBtn" class="hidden">Walk inside</button><button id="recordBtn" class="ghost">● Record time-lapse</button></div>
  <div id="timeMachine"><div class="tmHead"><span style="display:inline-flex;gap:7px;align-items:center"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Machine</span><span id="tmLabel">Today</span><span id="tmDate" class="muted"></span></div>
  <input type="range" id="tmSlider" min="0" max="120" value="0" step="1" aria-label="Time Machine"><div class="tmEnds"><span id="tmStart">Today</span><span id="tmEnd">Keys</span></div></div></div>
 </div>
@@ -181,6 +197,15 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <button class="small" id="postcardBtn">Download postcard</button><button class="small ghost" id="photoExit">Exit</button></div>
 
 <div id="stageBanner" class="hidden"><p id="bannerKicker">Milestone reached</p><h2 id="bannerTitle">Ground Broken</h2><button class="ghost" id="bannerSkip">Skip ▸</button></div>
+<div id="tlBar" class="glass hidden"><div class="tlTop"><button id="tlPlay" class="small">Pause</button>
+<span class="seg2" id="tlSpeeds"><button data-sp="1" class="on">1x</button><button data-sp="4">4x</button><button data-sp="16">16x</button></span>
+<span id="tlStage">Plot and trench</span><span class="muted num" id="tlPct">0%</span>
+<span class="seg2" id="tlCams"><button data-cam="orbit" class="on">Orbit</button><button data-cam="follow">Follow worker</button><button data-cam="drone">Drone</button></span>
+<button id="tlExit" class="small ghost">Exit</button></div>
+<input type="range" id="tlScrub" min="0" max="1000" value="0" aria-label="Time-lapse scrubber">
+<div class="tmEnds"><span>Bare plot</span><span>Your progress today</span></div></div>
+<div id="previewBanner" class="glass hidden"><b>PREVIEW</b><span style="letter-spacing:0;font-weight:600">Your finished home — not built yet</span><button id="previewExit" class="small">Back to today</button></div>
+<div id="insideBar" class="glass hidden"><span style="font-weight:800">Welcome home</span><button id="insideExit" class="small">Exit</button></div>
 <div id="toast"></div>
 <div id="debugBar" class="glass hidden"><b>Debug</b><input type="range" id="debugSlider" min="0" max="100" value="38" step="1"><span id="debugLabel" class="num">38%</span></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -326,11 +351,11 @@ let renderer,scene,camera,sun,hemi,skyMat,stars,houseGroup,parts=[],brickMesh,br
 let displayP=1,targetP=1,realRatio=1,previewMonths=0,previewing=false,currentSky="golden",style="courtyard";
 let camTheta=.5,camPhi=1.31,camDist=27,camTarget=new THREE.Vector3(0,3.1,0),autoOrbit=true,cinematic=0;
 let particles={},coins=[],windowMats=[],lampGlows=[],godRays=[],clouds=[],birds=[],butterflies=[],foreman3d,craneArm,pondMat,grassMat,holoRing,keysGroup,smokePuffs=[],workersGroup=null;
-let texLoaded=0,texTotal=7,fpsEMA=60,qualityLevel=2,lastFrame=performance.now(),clockT=0;
+let texLoaded=0,texTotal=15,fpsEMA=60,qualityLevel=2,lastFrame=performance.now(),clockT=0;
 const SKIES={dawn:{top:0x35507a,bot:0xf2b27a,sun:0xffc38a,sunI:1.15,hemi:.55,fog:0xe8b48c,ang:.5,elev:.22,stars:0},
  noon:{top:0x3f8fd2,bot:0xcfe8f2,sun:0xfff3dd,sunI:1.5,hemi:.85,fog:0xcfe0ea,ang:2.2,elev:1.05,stars:0},
  golden:{top:0x2c4a72,bot:0xf6a55c,sun:0xffb36b,sunI:1.35,hemi:.5,fog:0xe9a06b,ang:-.7,elev:.3,stars:.15},
- night:{top:0x060b1c,bot:0x1b2b4a,sun:0x9db8e8,sunI:.18,hemi:.13,fog:0x101c33,ang:2.8,elev:.7,stars:1}};
+ night:{top:0x060b1c,bot:0x1b2b4a,sun:0x9db8e8,sunI:.32,hemi:.13,fog:0x101c33,ang:2.8,elev:.7,stars:1}};
 function loadTex(path,rx,ry){const l=new THREE.TextureLoader();l.setCrossOrigin("anonymous");
  const t=l.load(asset(path),()=>{texLoaded++;updateLoader()},undefined,()=>{t.image=undefined;
   const t2=l.load(RAW+path,()=>{texLoaded++;updateLoader()},undefined,()=>{texLoaded++;updateLoader()});
@@ -406,9 +431,14 @@ function buildWorld(){
  const texBrick=loadTex("assets/img/tex-brick.jpg",3,2),texPlaster=loadTex("assets/img/tex-plaster.jpg",2,2),
   texRoof=loadTex("assets/img/tex-roof.jpg",4,3),texWood=loadTex("assets/img/tex-wood.jpg",2,2),
   texGrass=loadTex("assets/img/tex-grass.jpg",15,15),texSky=loadTex("assets/img/sky-golden.jpg",1,1);texSky.mapping=THREE.EquirectangularReflectionMapping;window.__skyTex=texSky;const _x=loadTex("assets/img/logo.jpg",1,1);
+ const texBrickHD=loadTex("assets/img/v4-brick.jpg",1,1),texRoofHD=loadTex("assets/img/v4-rooftile.jpg",1,1),
+  texPlasterWear=loadTex("assets/img/v4-plaster-wear.jpg",2,2),texDoor=loadTex("assets/img/v4-carved-door.jpg",1,1),
+  texLattice=loadTex("assets/img/v4-lattice.jpg",1,1),texRug=loadTex("assets/img/v4-rug.jpg",1,1),
+  texFabric=loadTex("assets/img/v4-fabric.jpg",1,1),texSkyV4=loadTex("assets/img/v4-sky.jpg",1,1);
+ window.__texV4={texBrickHD,texRoofHD,texPlasterWear,texDoor,texLattice,texRug,texFabric,texSkyV4};
   
- MATS={brick:mat({map:texBrick,bumpMap:texBrick,bumpScale:.6,color:0xffe9d6,roughness:.92}),brickPlain:mat({color:0xb4714f,roughness:.95}),
-  plaster:mat({map:texPlaster,bumpMap:texPlaster,bumpScale:.25,roughness:.9}),roof:mat({map:texRoof,bumpMap:texRoof,bumpScale:.5,color:0xffe4cc,roughness:.85}),
+ MATS={brick:mat({map:texBrickHD,bumpMap:texBrickHD,bumpScale:.6,color:0xffe9d6,roughness:.92}),brickPlain:mat({color:0xb4714f,roughness:.95}),
+  plaster:mat({map:texPlasterWear,bumpMap:texPlasterWear,bumpScale:.25,roughness:.9}),roof:mat({map:texRoofHD,bumpMap:texRoofHD,bumpScale:.5,color:0xffe4cc,roughness:.85}),
   wood:mat({map:texWood,bumpMap:texWood,bumpScale:.3,roughness:.8}),darkWood:mat({color:0x5d4030,roughness:.85}),
   concrete:mat({color:0xb9b4aa,roughness:.95}),soil:mat({color:0x6e4f35,roughness:1}),
   brass:mat({color:0xE8B464,roughness:.35,metalness:.75}),terra:mat({color:0xC8644A,roughness:.8}),
@@ -416,7 +446,10 @@ function buildWorld(){
   white:mat({color:0xe6d9c2,roughness:.75}),ink:mat({color:0x1c2739,roughness:.6,metalness:.3}),
   leaf:mat({color:0x24512b,roughness:.95,flatShading:true}),
   leaf2:mat({color:0x3c6e34,roughness:.95,flatShading:true}),
-  trunk:mat({color:0x5d4632,roughness:1})};
+  trunk:mat({color:0x5d4632,roughness:1}),
+  carvedDoor:mat({map:texDoor,bumpMap:texDoor,bumpScale:.4,roughness:.72}),
+  lattice:mat({map:texLattice,emissive:0xcf8a3e,emissiveIntensity:.28,roughness:.85}),
+  rug:mat({map:texRug,roughness:1}),fabric:mat({map:texFabric,bumpMap:texFabric,bumpScale:.2,roughness:1})};
  // distant hills + ground
  const gGeo=new THREE.CircleGeometry(90,64);{const pos=gGeo.attributes.position,cols=[];
   for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i);
@@ -453,7 +486,7 @@ function buildWorld(){
  const pad=new THREE.Mesh(new THREE.CircleGeometry(8.6,40),mat({color:0x9a8a72,roughness:1}));
  pad.rotation.x=-Math.PI/2;pad.position.y=.035;pad.receiveShadow=true;pad.name="workPad";scene.add(pad);
  houseGroup=new THREE.Group();scene.add(houseGroup);
- buildHouse();buildGarden();buildProps();buildParticles();buildWorkers();buildCloudsBirds();
+ buildHouse();buildGarden();buildProps();buildParticles();buildCrew();buildCloudsBirds();
  // V3: no hologram dome/ring helpers — preview is the house itself
 }
 function tree(x,z,s,at){const g=new THREE.Group();g.position.set(x,0,z);
@@ -501,7 +534,8 @@ function buildHouse(){
   const off=row%2?.31:0;
   for(let x=-W/2+.31+off;x<W/2;x+=.64){[D/2,-D/2].forEach(z=>{if(!doorGap(x,z,y)&&!winGap(x,z,y))positions.push([x,y,z,0,floor])})}
   for(let z=-D/2+.31+off;z<D/2;z+=.64){[W/2,-W/2].forEach(x=>{if(!winGap(x,z,y))positions.push([x,y,z,Math.PI/2,floor])})}}
- brickMesh=new THREE.InstancedMesh(brickGeo,mat({map:MATS.brick.map,bumpMap:MATS.brick.map,bumpScale:.5,color:0xffe9d6,roughness:.92}),positions.length);
+ const brickTexInst=MATS.brick.map.clone();brickTexInst.repeat.set(.28,.28);brickTexInst.needsUpdate=true;
+ brickMesh=new THREE.InstancedMesh(brickGeo,mat({map:brickTexInst,bumpMap:brickTexInst,bumpScale:.5,color:0xffe9d6,roughness:.92}),positions.length);
  brickMesh.castShadow=true;brickMesh.receiveShadow=true;
  const col=new THREE.Color();
  positions.forEach((p,i)=>{const t=p[4]===0?.15+ (p[1]/(floorH))*.22 : .40+((p[1]-floorH)/floorH)*.14;
@@ -534,7 +568,7 @@ function buildHouse(){
  const floor2=new THREE.Group();const f2=box(W-.5,.18,D-.5,MATS.wood,0,floorH+.78,0,floor2);f2.receiveShadow=true;
  houseGroup.add(floor2);part(floor2,.48,.8);
  const warm=new THREE.PointLight(0xffb36b,0,16,1.6);warm.position.set(0,4.2,1.5);warm.name="warmLight";houseGroup.add(warm);
- buildFacade(W,D,floorH);
+ buildFacade(W,D,floorH);buildHeroDetail(W,D,floorH);
  buildRoofAndOpenings(W,D,floorH);buildBeyond(W,D,floorH);
 }
 function buildFacade(W,D,floorH){
@@ -705,16 +739,17 @@ function buildRoofAndOpenings(W,D,floorH){
    box(.1,1.25,.08,MATS.white,p[0]+(p[0]>0?.1:-.1),y,p[1],open);
    box(.1,.08,1.45,MATS.white,p[0]+(p[0]>0?.1:-.1),y,p[1],open)}});
  // arched door + porch
- const door=box(1.6,2.7,.18,MATS.darkWood,0,2.05,D/2+.22,open);
+ const doorPivot=new THREE.Group();doorPivot.position.set(-.8,.7,D/2+.22);doorPivot.name="heroDoorPivot";open.add(doorPivot);
+ const door=box(1.6,2.7,.18,MATS.carvedDoor,.8,1.35,0,doorPivot);door.name="S08_door_front_001";window.__doorPivot=doorPivot;
  const archTop=new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,.18,20,1,false,0,Math.PI),MATS.darkWood);
  archTop.rotation.z=Math.PI/2;archTop.rotation.y=Math.PI/2;archTop.position.set(0,3.4,D/2+.22);open.add(archTop);
- [-.42,.42].forEach(dx=>{box(.62,1.05,.06,MATS.wood,dx,2.62,D/2+.34,open);
-  box(.62,1.05,.06,MATS.wood,dx,1.42,D/2+.34,open)});
+ [-.42,.42].forEach(dx=>{box(.62,1.05,.06,MATS.wood,dx+.8,1.92,.12,doorPivot);
+  box(.62,1.05,.06,MATS.wood,dx+.8,.72,.12,doorPivot)});
  const wreath=new THREE.Mesh(new THREE.TorusGeometry(.34,.11,8,20),MATS.leaf2);
- wreath.position.set(0,2.95,D/2+.42);open.add(wreath);
+ wreath.position.set(.8,2.25,.2);doorPivot.add(wreath);
  for(let i=0;i<7;i++){const a=i/7*6.28;const berry=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),MATS.terra);
-  berry.position.set(Math.cos(a)*.34,2.95+Math.sin(a)*.34,D/2+.5);open.add(berry)}
- const knob=new THREE.Mesh(new THREE.SphereGeometry(.11,12,10),MATS.brass);knob.position.set(.55,2.05,D/2+.38);open.add(knob);
+  berry.position.set(.8+Math.cos(a)*.34,2.25+Math.sin(a)*.34,.28);doorPivot.add(berry)}
+ const knob=new THREE.Mesh(new THREE.SphereGeometry(.11,12,10),MATS.brass);knob.position.set(1.35,1.35,.16);doorPivot.add(knob);
  box(3.4,.22,1.8,MATS.stone,0,.82,D/2+1,open);box(3.8,.18,2.2,MATS.stone,0,.6,D/2+1.2,open);
  const bev=box(3.5,.09,.24,MATS.plaster,0,.96,D/2+1.86,open);bev.rotation.x=.6;const bev2=box(3.9,.09,.24,MATS.plaster,0,.72,D/2+2.26,open);bev2.rotation.x=.6;
  [-1.5,1.5].forEach(x=>box(.22,2.9,.22,MATS.wood,x,2.3,D/2+1.7,open));
@@ -781,7 +816,7 @@ function buildBeyond(W,D,floorH){
  [-2.6,2.6].forEach(x=>{box(.5,3,.5,MATS.stone,x,1.5,14.6,estate);
   const ball=new THREE.Mesh(new THREE.SphereGeometry(.38,14,12),MATS.brass);ball.position.set(x,3.3,14.6);estate.add(ball)});
  box(2.4,2,.1,MATS.ink,-1.25,1.15,14.6,estate);box(2.4,2,.1,MATS.ink,1.25,1.15,14.6,estate);
- houseGroup.add(estate);part(estate,2.3,2.2);
+ houseGroup.add(estate);part(estate,2.3,2.2);nameModularParts();
 }
 function buildGarden(){
  const garden=new THREE.Group();
@@ -1035,10 +1070,11 @@ function applyProgress(p){
  for(const o of parts){const at=o.userData.at,until=o.userData.until;
   let t=clamp((p-at)/.035,0,1);
   if(until!==undefined)t*=clamp(1-(p-until)/.05,0,1);
-  if(o.name==="survey")t*=clamp(1-(p-.13)/.04,0,1);
-  if(o.name==="trench")t*=clamp(1-(p-.22)/.05,0,1);
-  if(o.name==="scaffold"||o.name==="crane")t=(p>=.40&&p<.75)?clamp(Math.min((p-.395)/.02,(.75-p)/.03),0,1):0;
-  if(o.name==="props")t*=clamp(1-(p-.85)/.05,0,1);
+  const nm=o.userData.kind||o.name;
+  if(nm==="survey")t*=clamp(1-(p-.13)/.04,0,1);
+  if(nm==="trench")t*=clamp(1-(p-.22)/.05,0,1);
+  if(nm==="scaffold"||nm==="crane")t=(p>=.40&&p<.75)?clamp(Math.min((p-.395)/.02,(.75-p)/.03),0,1):0;
+  if(nm==="props")t*=clamp(1-(p-.85)/.05,0,1);
   o.visible=t>0.01&&!o.userData.styleOff;
   o.position.y=(o.userData.baseY||0)+(1-spring(t))*(o.userData.drop||1.2);
   o.scale.set(1,1,1)}
@@ -1082,7 +1118,7 @@ function rebuildStyle(newStyle){style=newStyle;
  while(houseGroup.children.length){const c=houseGroup.children.pop();
   c.traverse(o=>{if(o.geometry)o.geometry.dispose()});houseGroup.remove(c)}
  windowMats=windowMats.filter(m=>m!==_glass);lampGlows=[];godRays=godRays.filter(r=>r.parent===scene);
- buildHouse();buildGarden();buildProps();applySky(currentSky);applyQuality();applyProgress(displayP)}
+ buildHouse();buildGarden();buildProps();if(interiorGroup){scene.remove(interiorGroup);interiorGroup=null}applySky(currentSky);applyQuality();applyProgress(displayP)}
 function loop(now){requestAnimationFrame(loop);
  const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;clockT+=dt;
  if(document.hidden)return;
@@ -1099,6 +1135,23 @@ function loop(now){requestAnimationFrame(loop);
  const cx=Math.sin(camTheta)*Math.sin(camPhi)*camDist,cy=Math.cos(camPhi)*camDist+camTarget.y,cz=Math.cos(camTheta)*Math.sin(camPhi)*camDist;
  camera.position.lerp(_v.set(cx,cy,cz),Math.min(1,dt*3.2));
  camera.lookAt(camTarget.x,camTarget.y+1.15,camTarget.z); // dock offset: house sits above bottom dock
+ if(TL.on){const p=tlProgress();
+  if(TL.cam==="follow"&&crew[0]){const w=crew[0].position;
+   camera.position.set(w.x+5.5,w.y+3.4,w.z+7.5);camera.lookAt(w.x,w.y+1.6,w.z)}
+  else if(TL.cam==="drone"){const a=.6+TL.t*3.4;
+   camera.position.set(Math.sin(a)*36,26+Math.sin(TL.t*6.28)*4,Math.cos(a)*36);
+   camera.lookAt(0,2.5,0)}
+  else{const a=.45+TL.t*2.4,r=innerWidth<760?34:27;
+   camera.position.set(Math.sin(a)*r*.94,7.5+Math.sin(TL.t*12.56)*1.6,Math.cos(a)*r*.94);
+   camera.lookAt(0,4.2,0)}}
+ if(IN.on){IN.k=clamp(IN.k+dt*.16,0,1);const k=IN.k,e=k*k*(3-2*k);
+  if(window.__doorPivot)window.__doorPivot.rotation.y=-clamp((k-.18)/.3,0,1)*1.85;
+  const from=new THREE.Vector3(0,2.3,15.5),mid=new THREE.Vector3(0,2.15,5.6),
+   to=new THREE.Vector3(3.05,2.95,3.55);
+  const pos=e<.55?from.clone().lerp(mid,e/.55):mid.clone().lerp(to,(e-.55)/.45);
+  camera.position.copy(pos);
+  const look=e<.55?new THREE.Vector3(0,2.6,3.75):new THREE.Vector3(-.9,1.65,-2.5);
+  camera.lookAt(look)}
  // life
  if(craneArm){craneArm.rotation.y=Math.sin(clockT*.22)*.6;
   const lift=(Math.sin(clockT*.55)+1)/2,load=craneArm.getObjectByName("craneLoad"),cab=craneArm.getObjectByName("craneCable");
@@ -1107,18 +1160,12 @@ function loop(now){requestAnimationFrame(loop);
  smokePuffs.forEach((pf,i)=>{const ph=((clockT*.14+i/6)%1);pf.position.y=11.35+ph*4.2;
   pf.position.x=Math.sin(clockT*.7+i)*.35*ph+ph*1.1;pf.material.opacity=.34*(1-ph);
   const sc=.8+ph*2.2;pf.scale.set(sc,sc,1)});
- if(workersGroup){workersGroup.visible=displayP>=.05&&displayP<.88;
-  const w1=workersGroup.getObjectByName("workerCarry"),w2=workersGroup.getObjectByName("workerHammer"),w3=workersGroup.getObjectByName("workerMix");
-  if(w1){const t=(Math.sin(clockT*.3)+1)/2;w1.position.x=lerp(-7.4,4.9,t);w1.position.z=6.6;
-   w1.rotation.y=Math.cos(clockT*.3)>0?Math.PI/2:-Math.PI/2;
-   const step=Math.sin(clockT*6.4);w1.position.y=Math.abs(step)*.05;
-   const lL=w1.getObjectByName("legL"),lR=w1.getObjectByName("legR");
-   if(lL)lL.rotation.x=step*.5;if(lR)lR.rotation.x=-step*.5}
-  if(w2){const arm=w2.getObjectByName("hammerArm");
-   if(arm){arm.rotation.x=-1.5+Math.sin(clockT*6.2)*.8;arm.userData.fore.rotation.x=-.4+Math.sin(clockT*6.2)*.5}}
-  if(w3){const aL=w3.getObjectByName("mixArmL"),aR=w3.getObjectByName("mixArmR");
-   const sw=Math.sin(clockT*2.6);if(aL)aL.rotation.x=-.9+sw*.35;if(aR)aR.rotation.x=-.9+sw*.35;
-   w3.rotation.y=2.6+sw*.18}}
+ if(TL.on&&TL.playing&&!TL.recording){TL.t=clamp(TL.t+dt*TL.speed/TL.dur,0,1);
+  if(TL.t>=1)TL.playing=false,$("tlPlay").textContent="Replay";
+  applyTL()}
+ if(workersGroup&&!TL.on&&!IN.on&&!dreamPreview){
+  workersGroup.visible=displayP>=.05&&displayP<.88;
+  if(workersGroup.visible)poseCrew(Math.min(displayP,.97),clockT*.045+.37)}
  const key=keysGroup?keysGroup.getObjectByName("goldKey"):null;
  if(key){key.rotation.y=clockT*1.4;key.position.y=2.5+Math.sin(clockT*2)*.12}
  if(pondMat)pondMat.uniforms.t.value=clockT;
@@ -1149,6 +1196,394 @@ function loop(now){requestAnimationFrame(loop);
  renderer.render(scene,camera);
 }
 
+/* ================= V4 LIVING BUILD =================
+   Modular code-modelled hero house (no GLB supplied): every part is named
+   S<stage>_<part>_<order> and visibility stays a pure function of display
+   progress. The V3 procedural house remains the fallback geometry. */
+let modularParts=[];
+function stageIdxForAt(at){let i=0;STAGES.forEach((s,j)=>{if(at>=s.p)i=j});return i}
+function nameModularParts(){modularParts=[];const counters={};
+ const tag=(obj,at,label)=>{const st=stageIdxForAt(Math.min(at,.999));
+  const key=st+"_"+label;counters[key]=(counters[key]||0)+1;
+  const name="S"+String(st).padStart(2,"0")+"_"+label+"_"+String(counters[key]).padStart(3,"0");
+  obj.userData.kind=obj.name||label;if(!obj.name||!/^S\d\d_/.test(obj.name))obj.name=name;
+  modularParts.push({name:obj.name,stage:st,at});return obj.name};
+ parts.forEach(o=>tag(o,o.userData.at||0,(o.name||"part").replace(/[^a-zA-Z]/g,"").toLowerCase()||"part"));
+ brickData.forEach((b,i)=>{b.name="S"+String(stageIdxForAt(b.at)).padStart(2,"0")+"_wall_brick_"+String(i+1).padStart(3,"0");
+  modularParts.push({name:b.name,stage:stageIdxForAt(b.at),at:b.at})});
+ tileData.forEach((b,i)=>{b.name="S07_roof_tile_"+String(i+1).padStart(3,"0");
+  modularParts.push({name:b.name,stage:7,at:b.at})});
+ return modularParts}
+function buildHeroDetail(W,D,floorH){
+ const hero=new THREE.Group();hero.name="heroDetail";
+ // arched lintels + deep reveals over every front/back window
+ [-2.9,2.9].forEach(x=>{[D/2,-D/2].forEach(z=>{for(let f=0;f<2;f++){const y=2.35+f*floorH,sd=z>0?1:-1;
+   const arch=new THREE.Mesh(new THREE.TorusGeometry(.98,.17,10,24,Math.PI),MATS.terra);
+   arch.position.set(x,y+.78,z+sd*.3);arch.castShadow=true;hero.add(arch);
+   box(.24,1.7,.55,MATS.plaster,x-.95,y,z+sd*.18,hero);box(.24,1.7,.55,MATS.plaster,x+.95,y,z+sd*.18,hero);
+   box(2.15,.2,.6,MATS.stone,x,y-.92,z+sd*.2,hero);
+   // lattice + curtain glow panel inside the reveal
+   const lat=box(1.34,1.14,.05,MATS.lattice,x,y,z+sd*.16,hero);lat.name="latticePanel"}})});
+ // door architrave + arched lintel
+ const darch=new THREE.Mesh(new THREE.TorusGeometry(1.05,.2,10,26,Math.PI),MATS.terra);
+ darch.position.set(0,3.42,D/2+.34);darch.castShadow=true;hero.add(darch);
+ box(.3,2.9,.5,MATS.plaster,-1.02,2.05,D/2+.2,hero);box(.3,2.9,.5,MATS.plaster,1.02,2.05,D/2+.2,hero);
+ // lattice sidelights flanking the carved door
+ [-1.62,1.62].forEach(x=>{box(.62,2.2,.08,MATS.lattice,x,2.1,D/2+.3,hero);
+  box(.76,2.34,.06,MATS.darkWood,x,2.1,D/2+.24,hero)});
+ // climbing flowers up both front corners
+ [-W/2-.15,W/2+.15].forEach((x,ci)=>{for(let i=0;i<26;i++){const y=.6+i*.24;
+   const leaf=new THREE.Mesh(new THREE.IcosahedronGeometry(.24+((i*13)%10)/38,1),i%2?MATS.leaf2:MATS.leaf);
+   leaf.position.set(x+Math.sin(i*1.7+ci)*.3,y,D/2+.32+Math.cos(i*2.1)*.12);leaf.castShadow=true;hero.add(leaf);
+   if(i%3===0){const fl=new THREE.Mesh(new THREE.SphereGeometry(.13,8,8),
+     mat({color:[0xe88bb0,0xf2a65a,0xc8644a][i%3],roughness:.75,emissive:0x331108,emissiveIntensity:.4}));
+    fl.position.set(x+Math.sin(i*1.7+ci)*.42,y+.12,D/2+.55);hero.add(fl)}}});
+ // dirt / wear skirt at the base so walls never look like plastic
+ const dirtMat=new THREE.MeshBasicMaterial({color:0x4a3826,transparent:true,opacity:.34,depthWrite:false});
+ [[0,D/2+.42,W+.6,0],[0,-D/2-.42,W+.6,0]].forEach(p=>{
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(p[2],1.15),dirtMat);
+  m.position.set(p[0],.95,p[1]);if(p[1]<0)m.rotation.y=Math.PI;hero.add(m)});
+ [[W/2+.42,0],[-W/2-.42,0]].forEach(p=>{
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(D+.6,1.15),dirtMat);
+  m.position.set(p[0],.95,p[1]);m.rotation.y=p[0]>0?Math.PI/2:-Math.PI/2;hero.add(m)});
+ // small front balcony for cottage (courtyard already has one, modern a canopy)
+ if(style==="cottage"){box(4.6,.3,1.5,MATS.plaster,0,4.02,D/2+.95,hero);
+  for(let x=-2.1;x<=2.15;x+=.42)box(.08,.8,.08,MATS.ink,x,4.55,D/2+1.62,hero);
+  box(4.6,.11,.14,MATS.darkWood,0,4.98,D/2+1.62,hero);
+  [-1.9,1.9].forEach(x=>{const cor=box(.22,1.1,.22,MATS.terra,x,3.45,D/2+1.35,hero);cor.rotation.x=.5})}
+ houseGroup.add(hero);part(hero,.76,1);
+ // cement mixer (foundation crew prop, drum spins deterministically)
+ const mixer=new THREE.Group();mixer.position.set(-7.6,0,-1.5);mixer.rotation.y=.7;mixer.name="mixer";
+ const drum=new THREE.Mesh(new THREE.CylinderGeometry(.85,.55,1.5,16),MATS.terra);
+ drum.rotation.z=.85;drum.position.y=1.35;drum.castShadow=true;drum.name="mixerDrum";mixer.add(drum);
+ box(.16,1.1,.16,MATS.ink,-.6,.55,.45,mixer);box(.16,1.1,.16,MATS.ink,.6,.55,.45,mixer);
+ box(.16,1.1,.16,MATS.ink,-.6,.55,-.45,mixer);box(.16,1.1,.16,MATS.ink,.6,.55,-.45,mixer);
+ const mw=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.16,14),MATS.ink);
+ mw.rotation.x=Math.PI/2;mw.position.set(.95,.42,0);mixer.add(mw);
+ houseGroup.add(mixer);part(mixer,.08,.7);mixer.userData.until=.6;
+}
+/* ---- crew: 6 detailed code-rigged workers (4 on phones) ---- */
+let crew=[];
+const CREW_DEFS=[
+ {shirt:0x7a4a3a,skin:0xa96b42},{shirt:0x3f6d8e,skin:0xc98d64},
+ {shirt:0x5d7a52,skin:0x8a5636},{shirt:0x8e5a7a,skin:0xb57a52},
+ {shirt:0x4a6d6d,skin:0x9c6a44},{shirt:0x9c6a2e,skin:0xd09a6e}];
+function buildCrew(){
+ crew=[];workersGroup=new THREE.Group();workersGroup.name="crew";scene.add(workersGroup);
+ CREW_DEFS.forEach((def,i)=>{
+  const w=makeWorker(def.shirt,def.skin);w.name="crew"+i;
+  const armL=workerArm(w,-1,def.shirt,def.skin),armR=workerArm(w,1,def.shirt,def.skin);
+  // tool kit, shown per role
+  const hod=new THREE.Group();hod.position.set(0,1.55,.68);w.add(hod);
+  box(1.0,.12,.68,MATS.wood,0,0,0,hod);
+  for(let r=0;r<2;r++)for(let k=0;k<2;k++)box(.44,.22,.32,MATS.brickPlain,-.24+k*.48,.18+r*.24,0,hod);
+  const hammer=new THREE.Group();hammer.position.set(0,-.52,.05);armR.userData.fore.add(hammer);
+  box(.08,.74,.08,MATS.darkWood,0,-.28,0,hammer);box(.34,.16,.16,MATS.ink,0,-.64,0,hammer);
+  const shovel=new THREE.Group();shovel.position.set(0,-.52,.1);armR.userData.fore.add(shovel);
+  box(.07,1.45,.07,MATS.darkWood,0,-.66,0,shovel);box(.32,.42,.05,MATS.ink,0,-1.48,0,shovel);
+  const trowel=new THREE.Group();trowel.position.set(0,-.52,.08);armR.userData.fore.add(trowel);
+  box(.07,.3,.07,MATS.darkWood,0,-.1,0,trowel);box(.3,.04,.2,MATS.stone,0,-.3,.08,trowel);
+  const roller=new THREE.Group();roller.position.set(0,-.52,.08);armR.userData.fore.add(roller);
+  box(.06,.85,.06,MATS.darkWood,0,-.4,0,roller);
+  const roll=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.62,12),MATS.white);
+  roll.rotation.z=Math.PI/2;roll.position.y=-.88;roller.add(roll);
+  const pole=new THREE.Group();pole.position.set(.3,0,.35);w.add(pole);
+  box(.07,2.6,.07,MATS.white,0,1.3,0,pole);
+  for(let k=0;k<5;k++)box(.1,.24,.1,k%2?MATS.white:MATS.terra,0,.3+k*.5,0,pole);
+  const can=new THREE.Group();can.position.set(0,-.62,.1);armR.userData.fore.add(can);
+  const canBody=new THREE.Mesh(new THREE.CylinderGeometry(.26,.3,.5,12),MATS.sage);
+  canBody.position.y=-.25;can.add(canBody);box(.5,.08,.08,MATS.sage,.3,-.42,0,can);
+  w.userData={armL,armR,legL:w.getObjectByName("legL"),legR:w.getObjectByName("legR"),
+   tools:{hod,hammer,shovel,trowel,roller,pole,can}};
+  workersGroup.add(w);crew.push(w)});
+}
+const TL_STAGES=[
+ {until:.05,label:"Plot and trench — surveyor + diggers",role:"survey"},
+ {until:.15,label:"Foundation — mixer turns, pour and level",role:"pour"},
+ {until:.55,label:"Walls — masons carry and lay course by course",role:"mason"},
+ {until:.75,label:"Roof — carpenters lift trusses, roofers lay tiles",role:"roof"},
+ {until:.88,label:"Finishing — windows, door and painter",role:"finish"},
+ {until:.985,label:"Garden — gardener plants tree and flowers",role:"garden"},
+ {until:9,label:"Handover — crew steps back, lights on",role:"handover"}];
+function crewStage(progress){return TL_STAGES.find(s=>progress<s.until)||TL_STAGES[6]}
+/* Pure deterministic crew pose: same (progress, phase) => same state,
+   scrubbing either direction. Paths run pile -> safe lane -> work spot,
+   never through the house; upper-wall masons climb the ladder to scaffold. */
+function crewPoseData(progress,phase){
+ const stage=crewStage(progress),out=[];
+ const workX=-3.6+((progress*37)%1)*7.2; // latest brick course position
+ for(let i=0;i<6;i++){
+  const cyc=((phase+i/6)%1+1)%1;               // task cycle 0..1
+  const lane=6.9+(i%3)*.85;                     // safe lane in front of house
+  const pile={x:-7.2+(i%2)*1.4,z:7.6};
+  let spot={x:workX+(i-2.5)*1.15,z:5.05,y:0},role=stage.role,action="carry";
+  if(stage.role==="survey"){spot={x:[-6,6,6,-6,0,3][i],z:[-5,-5,5,5,6.2,-6.2][i],y:0};action=i===0?"survey":"dig"}
+  else if(stage.role==="pour"){spot={x:-4.5+i*1.8,z:5.15,y:0};action=i<2?"pour":"level"}
+  else if(stage.role==="mason"){action=i<3?"lay":"carry";
+   if(progress>=.40&&i<2)spot={x:workX+(i-.5)*2.2,z:4.85,y:5.28}; // scaffold deck
+  }
+  else if(stage.role==="roof"){spot={x:-3.8+i*1.55,z:5.0,y:progress>=.6?5.28:0};action=i<3?"hammer":"carry"}
+  else if(stage.role==="finish"){spot={x:[-2.9,2.9,0,-4.4,4.4,1.6][i],z:5.0,y:0};action=i===2?"paint":i<2?"fit":"paint"}
+  else if(stage.role==="garden"){spot={x:[-8.6,8.6,-6.8,6.9,0,3.4][i],z:[5.4,6.8,8.6,9.4,9.8,8.2][i],y:0};action="plant"}
+  else if(stage.role==="handover"){spot={x:-5+i*2,z:9.6,y:0};action="wave"}
+  // path: pile -> lane -> (ladder) -> spot, dwell, return. u = travel param
+  const dwell=.34,travel=(1-dwell)/2;
+  let u,working=false;
+  if(cyc<travel)u=cyc/travel;
+  else if(cyc<travel+dwell){u=1;working=true}
+  else u=1-(cyc-travel-dwell)/travel;
+  const pts=[pile,{x:pile.x,z:lane},{x:spot.x,z:lane}];
+  if(spot.y>0){pts.push({x:5.3,z:5.9,y:0});pts.push({x:5.3,z:4.85,y:spot.y});pts.push({x:spot.x,z:spot.z,y:spot.y})}
+  else pts.push({x:spot.x,z:spot.z,y:0});
+  // arc-length walk
+  let total=0;const segs=[];
+  for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];
+   const len=Math.hypot(b.x-a.x,b.z-a.z,((b.y||0)-(a.y||0))*.7);segs.push(len);total+=len}
+  let dist=u*total,pos={x:pts[0].x,z:pts[0].z,y:0},heading=0,climbing=false;
+  for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k],len=segs[k-1];
+   if(dist<=len||k===pts.length-1){const f=len?clamp(dist/len,0,1):1;
+    pos={x:lerp(a.x,b.x,f),z:lerp(a.z,b.z,f),y:lerp(a.y||0,b.y||0,f)};
+    heading=Math.atan2(b.x-a.x,b.z-a.z);climbing=Math.abs((b.y||0)-(a.y||0))>1;break}
+   dist-=len}
+  if(working)heading=Math.atan2(-pos.x,-(pos.z-2))+Math.PI; // face the house
+  if(stage.role==="handover")heading=Math.PI;
+  out.push({i,x:pos.x,z:pos.z,y:pos.y,heading,working,action,climbing,
+   stride:u*total*2.35,role:stage.role,label:stage.label})}
+ return out}
+function poseCrew(progress,phase){
+ if(!crew.length)return;
+ const data=crewPoseData(progress,phase),phone=innerWidth<760;
+ data.forEach((d,i)=>{const w=crew[i];if(!w)return;
+  w.visible=!(phone&&i>=4);
+  w.position.set(d.x,d.y+(d.working?0:Math.abs(Math.sin(d.stride))*.055),d.z);
+  w.rotation.y=d.heading;
+  const u=w.userData,sw=d.working?0:Math.sin(d.stride);
+  if(u.legL)u.legL.rotation.x=d.climbing?Math.sin(d.stride*1.4)*.7:sw*.55;
+  if(u.legR)u.legR.rotation.x=d.climbing?-Math.sin(d.stride*1.4)*.7:-sw*.55;
+  const ph=phase*6.283+i;
+  let aL=-.25,aR=-.25,fL=-.3,fR=-.3,bend=0;
+  const tool={hod:false,hammer:false,shovel:false,trowel:false,roller:false,pole:false,can:false};
+  if(!d.working){ // walking / carrying
+   if(d.action==="carry"||d.action==="lay"){tool.hod=true;aL=aR=-1.12;fL=fR=-.5}
+   else{aL=sw*.5;aR=-sw*.5}
+   if(d.climbing){aL=-2.5+Math.sin(d.stride*1.4)*.5;aR=-2.5-Math.sin(d.stride*1.4)*.5;tool.hod=false}
+  }else{
+   const s=Math.sin(ph*3);
+   if(d.action==="survey"){tool.pole=true;aR=-.7;fR=-.4}
+   else if(d.action==="dig"){tool.shovel=true;aL=aR=-.95+s*.4;fL=fR=-.5;bend=.42+s*.16}
+   else if(d.action==="pour"||d.action==="level"){tool.shovel=true;aL=aR=-.85+s*.3;bend=.3}
+   else if(d.action==="lay"){tool.trowel=true;aR=-1.05+s*.45;fR=-.35+s*.3;aL=-.6}
+   else if(d.action==="hammer"){tool.hammer=true;aR=-1.55+Math.abs(s)*.95;fR=-.4;aL=-.55}
+   else if(d.action==="fit"){tool.hammer=true;aL=aR=-1.35+s*.25}
+   else if(d.action==="paint"){tool.roller=true;aR=-1.5+Math.sin(ph*2)*.75;fR=-.2}
+   else if(d.action==="plant"){tool.can=true;aR=-.8+s*.25;bend=.5+Math.sin(ph*2)*.14}
+   else if(d.action==="wave"){aR=-2.85+Math.sin(ph*5)*.45;aL=-.15}
+   else if(d.action==="carry"){tool.hod=true;aL=aR=-1.12;fL=fR=-.5}
+  }
+  u.armL.rotation.x=aL;u.armR.rotation.x=aR;
+  u.armL.userData.fore.rotation.x=fL;u.armR.userData.fore.rotation.x=fR;
+  w.rotation.x=bend*.55;
+  Object.keys(tool).forEach(k=>{if(u.tools[k])u.tools[k].visible=tool[k]})});
+ const mixer=houseGroup?houseGroup.getObjectByName("mixer"):null;
+ if(mixer){const drum=mixer.getObjectByName("mixerDrum");
+  if(drum)drum.rotation.y=phase*22}
+}
+/* ---- sun / cloud cycle driven by the one time-lapse clock ---- */
+function setSunPhase(ph){ // ph 0..1 across a day: dawn->noon->golden->night
+ if(!scene)return;
+ const keys=[SKIES.dawn,SKIES.noon,SKIES.golden,SKIES.night,SKIES.dawn];
+ const seg=clamp(ph,0,.999)*4,i=Math.floor(seg),f=seg-i,a=keys[i],b=keys[i+1];
+ const mixC=(x,y)=>new THREE.Color(x).lerp(new THREE.Color(y),f);
+ skyMat.uniforms.top.value.copy(mixC(a.top,b.top));
+ skyMat.uniforms.bot.value.copy(mixC(a.bot,b.bot));
+ skyMat.uniforms.sunCol.value.copy(mixC(a.sun,b.sun));
+ const ang=lerp(a.ang,b.ang,f),elev=lerp(a.elev,b.elev,f);
+ const sd=new THREE.Vector3(Math.cos(ang)*Math.cos(elev),Math.max(.04,Math.sin(elev)),Math.sin(ang)*Math.cos(elev));
+ skyMat.uniforms.sunDir.value.copy(sd);sun.position.copy(sd).multiplyScalar(60);
+ sun.color.copy(mixC(a.sun,b.sun));sun.intensity=lerp(a.sunI,b.sunI,f);
+ hemi.intensity=lerp(a.hemi,b.hemi,f);scene.fog.color.copy(mixC(a.fog,b.fog));
+ stars.material.opacity=lerp(a.stars,b.stars,f);
+ const night=lerp(a.stars,b.stars,f);
+ windowMats.forEach(m=>m.emissiveIntensity=.4+night*.85);
+ lampGlows.forEach(s2=>s2.material.opacity=night*.85);
+ if(particles.fireflies)particles.fireflies.visible=night>.25;
+}
+/* ---- time-lapse state ---- */
+const TL={on:false,playing:false,t:0,speed:1,cam:"orbit",cap:0,dur:24,recording:false};
+let dreamPreview=false;
+const IN={on:false,k:0};
+function tlProgress(){return TL.t*TL.cap}
+function applyTL(){
+ const p=tlProgress();displayP=p;targetP=p;applyProgress(p);
+ poseCrew(p,TL.t*TL.cap*26);
+ setSunPhase((TL.t*6)%1); // six days race past
+ clouds.forEach((c,i)=>{const base=(i*37)%160-80;
+  c.position.x=((base+TL.t*220+80)%160)-80});
+ const st=crewStage(p);
+ $("tlStage").textContent=st.label;
+ $("tlPct").textContent=Math.round(p*100)+"% built";
+ $("tlScrub").value=Math.round(TL.t*1000);
+ $("stageName").textContent=st.label.split(" — ")[0]+" · time-lapse";
+ if(workersGroup)workersGroup.visible=true;
+}
+function startTL(fromT){const g=goal();if(!g)return;
+ exitDreamPreview(true);exitInside(true);
+ TL.cap=Math.min(1,getDisplayProgress(g,0).progress);
+ if(TL.cap<=0)TL.cap=.02;
+ TL.on=true;TL.playing=true;TL.t=fromT||0;
+ show("tlBar",true);$("dock").classList.add("hidden");$("stats").classList.add("hidden");
+ $("tlPlay").textContent="Pause";applyTL();
+ toast("Build time-lapse — plot to your progress today, crew at work")}
+function exitTL(silent){if(!TL.on)return;TL.on=false;TL.playing=false;
+ show("tlBar",false);snapCamera();$("dock").classList.remove("hidden");$("stats").classList.remove("hidden");
+ applySky(skyFromSettings());clouds.forEach((c,i)=>{c.position.x=Math.cos(i)*62});
+ refreshAll(true);if(!silent)toast("Back to today — your saved progress never changed")}
+function snapCamera(){camTheta=.5;camPhi=1.31;camDist=innerWidth<760?34:27;
+ if(camera)camera.position.set(Math.sin(camTheta)*Math.sin(camPhi)*camDist,Math.cos(camPhi)*camDist+camTarget.y,Math.cos(camTheta)*Math.sin(camPhi)*camDist)}
+function startDreamPreview(){snapCamera();exitTL(true);exitInside(true);
+ dreamPreview=true;displayP=1;targetP=1;applyProgress(1);
+ if(workersGroup)workersGroup.visible=false;
+ show("previewBanner",true);applySky("golden");
+ $("stageName").textContent="Dream Preview — finished home";
+ toast("PREVIEW: this is the finished home you are saving toward")}
+function exitDreamPreview(silent){if(!dreamPreview)return;dreamPreview=false;
+ show("previewBanner",false);applySky(skyFromSettings());
+ if(!silent)refreshAll(true)}
+/* ---- interior ---- */
+let interiorGroup=null,dreamCardTex=null,dreamCardCanvas=null;
+function buildInterior(){
+ interiorGroup=new THREE.Group();interiorGroup.name="interior";interiorGroup.visible=false;
+ const W=9,D=7.5;
+ const rug=new THREE.Mesh(new THREE.PlaneGeometry(5.6,3.9),MATS.rug);
+ rug.rotation.x=-Math.PI/2;rug.position.set(-.4,.98,.2);rug.receiveShadow=true;interiorGroup.add(rug);
+ const floor=box(W-.6,.1,D-.6,MATS.darkWood,0,.84,0,interiorGroup);
+ // inner walls (plaster wear) — back + sides, front left open for the door
+ const wallM=mat({map:window.__texV4?window.__texV4.texPlasterWear:null,color:0xf6ead2,roughness:.95});
+ const back=new THREE.Mesh(new THREE.PlaneGeometry(W-.6,3.1),wallM);
+ back.position.set(0,2.4,-D/2+.45);interiorGroup.add(back);
+ [-1,1].forEach(sd=>{const side=new THREE.Mesh(new THREE.PlaneGeometry(D-.6,3.1),wallM);
+  side.position.set(sd*(W/2-.45),2.4,0);side.rotation.y=sd>0?-Math.PI/2:Math.PI/2;interiorGroup.add(side)});
+ const ceil=box(W-.6,.12,D-.6,MATS.plaster,0,3.95,0,interiorGroup);
+ // sofa in sage fabric + cushions
+ const sofa=new THREE.Group();sofa.position.set(-.6,0,-2.2);interiorGroup.add(sofa);
+ box(3.6,.75,1.25,MATS.fabric,0,1.25,0,sofa);
+ box(3.6,1.15,.4,MATS.fabric,0,1.95,-.5,sofa);
+ [-1.85,1.85].forEach(x=>box(.45,1.05,1.3,MATS.fabric,x,1.6,0,sofa));
+ [-1.15,0,1.15].forEach((x,i)=>{const c=box(.95,.85,.28,
+   mat({color:[0xC8644A,0xE8B464,0x8FB996][i],roughness:1}),x,1.85,-.28,sofa);c.rotation.x=-.18});
+ // coffee table + books + teapot
+ box(1.9,.12,.95,MATS.darkWood,-.6,1.32,.35,interiorGroup);
+ [[-1.4,-.05],[.2,-.05],[-1.4,.75],[.2,.75]].forEach(p=>box(.1,.45,.1,MATS.ink,p[0],1.08,p[1],interiorGroup));
+ box(.55,.09,.4,MATS.terra,-1.05,1.43,.3,interiorGroup);
+ box(.48,.08,.36,MATS.sage,-1.02,1.52,.32,interiorGroup);
+ const pot=new THREE.Mesh(new THREE.SphereGeometry(.16,14,12),MATS.brass);
+ pot.position.set(-.15,1.58,.42);interiorGroup.add(pot);
+ // armchair, floor lamp with warm light, plants
+ const chair=new THREE.Group();chair.position.set(2.7,0,-1.4);chair.rotation.y=-.7;interiorGroup.add(chair);
+ box(1.25,.7,1.1,MATS.fabric,0,1.22,0,chair);box(1.25,1.1,.35,MATS.fabric,0,1.9,-.45,chair);
+ [-.68,.68].forEach(x=>box(.32,.95,1.1,MATS.fabric,x,1.55,0,chair));
+ box(.09,1.9,.09,MATS.ink,3.6,1.85,-2.9,interiorGroup);
+ const shade=new THREE.Mesh(new THREE.CylinderGeometry(.34,.48,.6,16,1,true),
+  mat({color:0xffd9a0,emissive:0xffb36b,emissiveIntensity:1.5,side:THREE.DoubleSide}));
+ shade.position.set(3.6,2.95,-2.9);interiorGroup.add(shade);
+ const lamp=new THREE.PointLight(0xffc98a,1.35,13,1.5);lamp.position.set(3.2,2.8,-2.2);interiorGroup.add(lamp);
+ const warm2=new THREE.PointLight(0xffb36b,.8,12,1.6);warm2.position.set(-1,3.2,1.5);interiorGroup.add(warm2);
+ [[-3.7,-2.9],[3.9,.8],[-3.9,1.9]].forEach(p=>{
+  const potM=new THREE.Mesh(new THREE.CylinderGeometry(.34,.26,.55,12),MATS.terra);
+  potM.position.set(p[0],1.15,p[1]);interiorGroup.add(potM);
+  for(let i=0;i<6;i++){const leaf=new THREE.Mesh(new THREE.IcosahedronGeometry(.3,1),i%2?MATS.leaf2:MATS.leaf);
+   leaf.position.set(p[0]+Math.cos(i*2.2)*.3,1.75+((i*29)%40)/60,p[1]+Math.sin(i*2.2)*.3);
+   leaf.castShadow=true;interiorGroup.add(leaf)}});
+ // bookshelf with colourful spines
+ box(1.7,2.5,.4,MATS.darkWood,-3.85,2.15,-.6,interiorGroup);
+ for(let r=0;r<4;r++)for(let i=0;i<7;i++)
+  box(.16,.42,.26,mat({color:[0xC8644A,0xE8B464,0x8FB996,0x3f6d8e,0x8e5a7a][(r+i)%5],roughness:.9}),
+   -4.45+i*.2,1.35+r*.58,-.38,interiorGroup);
+ // framed dream-name card
+ dreamCardCanvas=document.createElement("canvas");dreamCardCanvas.width=1024;dreamCardCanvas.height=640;
+ dreamCardTex=new THREE.CanvasTexture(dreamCardCanvas);
+ box(2.7,1.75,.1,MATS.darkWood,.9,2.55,-D/2+.56,interiorGroup);
+ const card=new THREE.Mesh(new THREE.PlaneGeometry(2.45,1.52),
+  new THREE.MeshBasicMaterial({map:dreamCardTex}));
+ card.position.set(.9,2.55,-D/2+.62);interiorGroup.add(card);
+ // lattice window glow inside
+ const lat=box(1.5,1.4,.06,MATS.lattice,-2.9,2.35,D/2-.5,interiorGroup);
+ scene.add(interiorGroup);
+}
+function drawDreamCard(){if(!dreamCardCanvas)return;const g=goal();
+ const x=dreamCardCanvas.getContext("2d");
+ x.fillStyle="#F4EFE6";x.fillRect(0,0,1024,640);
+ x.strokeStyle="#E8B464";x.lineWidth=10;x.strokeRect(36,36,952,568);
+ x.fillStyle="#C8644A";x.font="700 44px Inter,sans-serif";x.textAlign="center";
+ x.fillText("K E Y S T O N E",512,150);
+ x.fillStyle="#0E1420";x.font="900 96px Fraunces,Georgia,serif";
+ x.fillText(g?g.name:"My Home",512,310);
+ x.font="600 46px Inter,sans-serif";x.fillStyle="#5a5344";
+ x.fillText(g?(g.city+" · funded · keys in hand"):"",512,410);
+ x.font="italic 42px Fraunces,Georgia,serif";x.fillStyle="#8a7a55";
+ x.fillText("Every deposit laid a brick.",512,520);
+ if(dreamCardTex)dreamCardTex.needsUpdate=true}
+function startInside(){const g=goal();if(!g||!dashboard(g).funded){
+   toast("Walk inside unlocks when the goal is funded — try Dream Preview meanwhile");return}
+ exitTL(true);exitDreamPreview(true);
+ if(!interiorGroup)buildInterior();
+ drawDreamCard();interiorGroup.visible=true;
+ IN.on=true;IN.k=0;show("insideBar",true);
+ $("dock").classList.add("hidden");$("stats").classList.add("hidden");
+ if(workersGroup)workersGroup.visible=false;
+ toast("Through the carved door — welcome home")}
+function exitInside(silent){if(!IN.on)return;IN.on=false;
+ if(interiorGroup)interiorGroup.visible=false;
+ if(window.__doorPivot)window.__doorPivot.rotation.y=0;
+ show("insideBar",false);snapCamera();$("dock").classList.remove("hidden");$("stats").classList.remove("hidden");
+ if(!silent)refreshAll(true)}
+/* ---- video export ---- */
+function recordSupported(){return typeof MediaRecorder!=="undefined"&&
+ !!document.createElement("canvas").captureStream}
+function recordTimelapse(seconds){
+ seconds=seconds||20;
+ if(!recordSupported()){toast("Video recording is not supported in this browser");return Promise.resolve(null)}
+ startTL(0);TL.playing=false;TL.recording=true;TL.cam="orbit";
+ document.querySelectorAll("#tlCams button").forEach(b=>b.classList.toggle("on",b.dataset.cam==="orbit"));
+ const comp=document.createElement("canvas");comp.width=1280;comp.height=720;
+ const cx=comp.getContext("2d");
+ const stream=comp.captureStream(30);
+ const mimes=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm","video/mp4"];
+ const mime=mimes.find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})||"";
+ const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);
+ const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ const g=goal(),t0=performance.now();
+ toast("Recording your "+seconds+"-second build film — money stays hidden");
+ return new Promise(resolve=>{
+  rec.onstop=()=>{TL.recording=false;TL.playing=false;
+   const blob=new Blob(chunks,{type:rec.mimeType||mime||"video/webm"});
+   window.__lastVideo={size:blob.size,type:blob.type,seconds};
+   const a=document.createElement("a");
+   a.href=URL.createObjectURL(blob);
+   a.download="keystone-timelapse."+(blob.type.includes("mp4")?"mp4":"webm");
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6000);
+   toast("Time-lapse video saved — ready for your submission");
+   resolve(window.__lastVideo)};
+  rec.start(250);
+  const tick=()=>{const el=(performance.now()-t0)/1000,k=clamp(el/seconds,0,1);
+   TL.t=k;applyTL();
+   try{cx.fillStyle="#0E1420";cx.fillRect(0,0,1280,720);
+    cx.drawImage(renderer.domElement,0,0,1280,720);
+    const grad=cx.createLinearGradient(0,540,0,720);
+    grad.addColorStop(0,"rgba(14,20,32,0)");grad.addColorStop(1,"rgba(14,20,32,.9)");
+    cx.fillStyle=grad;cx.fillRect(0,540,1280,180);
+    cx.fillStyle="#E8B464";cx.font="700 26px Inter,sans-serif";cx.textAlign="left";
+    cx.fillText("K E Y S T O N E · LIVING BUILD",48,616);
+    cx.fillStyle="#F4EFE6";cx.font="900 52px Fraunces,Georgia,serif";
+    cx.fillText(g?g.name:"My Home",46,672);
+    cx.fillStyle="rgba(244,239,230,.25)";cx.fillRect(48,692,1184,8);
+    cx.fillStyle="#E8B464";cx.fillRect(48,692,1184*tlProgress(),8);
+    cx.font="700 24px Inter,sans-serif";cx.fillStyle="#F4EFE6";cx.textAlign="right";
+    cx.fillText(Math.round(tlProgress()*100)+"% built",1232,616);
+   }catch(e){}
+   if(k<1)requestAnimationFrame(tick);else setTimeout(()=>rec.stop(),350)};
+  requestAnimationFrame(tick)})}
+
 /* ---------- UI ---------- */
 let ob={step:0,name:"",city:"",currency:"PKR",currencyTouched:false,price:"",saved:"",monthly:"",rise:5,style:"courtyard"};
 let depType="deposit",depRequestId=null,activeTab="ledger",photoMode=false,prevSky=null;
@@ -1171,6 +1606,7 @@ function refreshAll(snap){const g=goal();if(!g)return;const d=dashboard(g);
  $("tmStart").textContent="Today · "+fmtDate(new Date());
  $("tmEnd").textContent=d.months===null?"Not reachable at this pace":"Keys · "+fmtDate(d.eta);
  if(!previewing){tm.value=0;$("tmLabel").textContent="Today";$("tmDate").textContent=fmtDate(new Date())}
+ $("walkBtn").classList.toggle("hidden",!d.funded);
  renderDrawer();applySettingsUI();
  if($("fallback2d")&&!$("fallback2d").classList.contains("hidden"))$("fbPct").textContent=pct+"%"}
 let numAnim=null;
@@ -1419,6 +1855,23 @@ function init(){
  $("postcardBtn").onclick=downloadPostcard;
  $("bannerSkip").onclick=()=>{show("stageBanner",false);cinematic=0};
  applySettingsUI();
+ if(!recordSupported())$("recordBtn").classList.add("hidden");
+ $("tlBtn").onclick=()=>{sfx.tick();startTL(0)};
+ $("dreamBtn").onclick=()=>{sfx.tick();startDreamPreview()};
+ $("previewExit").onclick=()=>{sfx.tick();exitDreamPreview()};
+ $("walkBtn").onclick=()=>{sfx.tick();startInside()};
+ $("insideExit").onclick=()=>{sfx.tick();exitInside()};
+ $("recordBtn").onclick=()=>{sfx.tick();recordTimelapse(20)};
+ $("tlExit").onclick=()=>{sfx.tick();exitTL()};
+ $("tlPlay").onclick=()=>{sfx.tick();
+  if(TL.t>=1){TL.t=0;TL.playing=true;$("tlPlay").textContent="Pause";applyTL();return}
+  TL.playing=!TL.playing;$("tlPlay").textContent=TL.playing?"Pause":"Play"};
+ document.querySelectorAll("#tlSpeeds button").forEach(b=>b.onclick=()=>{TL.speed=parseFloat(b.dataset.sp);
+  document.querySelectorAll("#tlSpeeds button").forEach(x=>x.classList.toggle("on",x===b));sfx.tick()});
+ document.querySelectorAll("#tlCams button").forEach(b=>b.onclick=()=>{TL.cam=b.dataset.cam;
+  document.querySelectorAll("#tlCams button").forEach(x=>x.classList.toggle("on",x===b));sfx.tick()});
+ $("tlScrub").addEventListener("input",e=>{TL.playing=false;$("tlPlay").textContent="Play";
+  TL.t=parseInt(e.target.value,10)/1000;applyTL()});
  if(new URLSearchParams(location.search).get("debug")==="1"){
   show("debugBar",true);
   const ds=$("debugSlider");
@@ -1455,6 +1908,17 @@ function runKeystoneTests(){const out={};let pass=0,total=0;
   const dupId=uid();addEntry(g.id,"deposit",100,new Date().toISOString(),"d",dupId);
   const dup=addEntry(g.id,"deposit",100,new Date().toISOString(),"d",dupId);
   t("idempotent",dup.duplicate===true);
+  const poseA=JSON.stringify(crewPoseData(.38,.37));
+  crewPoseData(.9,.8);crewPoseData(.1,.05);
+  t("timelapse_deterministic_scrub",JSON.stringify(crewPoseData(.38,.37))===poseA);
+  t("crew_six",crewPoseData(.38,.2).length===6);
+  t("crew_roles_walls",crewPoseData(.38,.2).every(c=>c.role==="mason"));
+  t("crew_handover",crewPoseData(1,.5).every(c=>c.action==="wave"));
+  const storeBefore=localStorage.getItem(DB_KEY);
+  TL.cap=.38;TL.t=.5;if(scene)applyTL();TL.t=.1;if(scene)applyTL();TL.on=false;
+  t("timelapse_never_writes",localStorage.getItem(DB_KEY)===storeBefore);
+  t("modular_parts_named",modularParts.length>400&&modularParts.every(p=>/^S\d\d_[a-z_]+_\d{3}$/.test(p.name)));
+  t("record_api_present",typeof recordTimelapse==="function");
  }catch(e){out.error=String(e&&e.message||e)}
  db=JSON.parse(keep);saveDB();
  out.pass=pass;out.total=total;return out}
@@ -1467,6 +1931,10 @@ window.Keystone={forecast,monthlyNeeded,dashboard,getDisplayProgress,syncFunding
  applyProgress:p=>{displayP=p;targetP=p;if(scene)applyProgress(p)},
  openTab:t=>{activeTab=t;$("drawer").classList.remove("closed");renderDrawer()},
  openSettings:()=>{renderSettings();show("settingsModal",true)},
+ startTL,exitTL,startDreamPreview,exitDreamPreview,startInside,exitInside,recordTimelapse,
+ crewPoseData,parts:()=>modularParts,tlState:()=>({on:TL.on,t:TL.t,cap:TL.cap,progress:tlProgress(),cam:TL.cam,speed:TL.speed}),
+ setTL:(t,cam)=>{if(!TL.on)startTL(t);TL.t=t;if(cam)TL.cam=cam;TL.playing=false;applyTL()},
+ dreamState:()=>dreamPreview,insideState:()=>({on:IN.on,k:IN.k}),setInside:k=>{IN.k=k},
  deposit:(amt,type)=>{const g=goal();const before=dashboard(g);
   addEntry(g.id,type||"deposit",Math.round(amt*100),new Date().toISOString(),"Test",uid());
   refreshAll();const after=dashboard(g);
