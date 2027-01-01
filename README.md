@@ -9,5 +9,5 @@ Keystone turns a house savings goal into a living 3D home that builds itself wit
 
 Assets in this repo stream into the single-file HTML app via jsDelivr with raw GitHub fallback.
 
-## V2 — Enhanced edition
-Detailed architecture per style (arched courtyard colonnade + balcony + side wings, cottage dormers/porch/chimney smoke, modern slats/glass/solar roof garden), boundary wall and gate, pond with koi, layered trees, animated workers and Foreman robot, closer cinematic camera, and synced Time Machine / stage labels. `keystone.html` in this repo is the V2 single-file build.
+## V3 — Enhanced edition
+Detailed architecture per style (arched courtyard colonnade + balcony + side wings, cottage dormers/porch/chimney smoke, modern slats/glass/solar roof garden), boundary wall and gate, pond with koi, layered trees, animated detailed builders, low three-quarter camera with compact dock, funded-price lock (fundedAt/lockedPrice) so a funded goal always shows the finished home, pure-function build stages, alpha-cutout grass, and synced Time Machine / stage labels. `keystone.html` in this repo is the V3 single-file build.

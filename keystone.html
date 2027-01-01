@@ -51,20 +51,26 @@ select option{color:#111}label{display:block;font-size:.8rem;font-weight:700;let
 #topLeft h2{font-size:1.35rem}#stageName{color:var(--brass);font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
 #topRight{position:absolute;top:16px;right:16px;display:flex;gap:8px}
 .iconBtn{width:46px;height:46px;padding:0;border-radius:50%;background:var(--panel);color:var(--paper);border:1px solid var(--line);font-size:1.15rem;backdrop-filter:blur(18px)}
-#stats{position:absolute;left:16px;bottom:118px;padding:16px 20px;display:flex;gap:16px;align-items:center}
+#stats{position:absolute;left:16px;bottom:150px;padding:16px 20px;display:flex;gap:16px;align-items:center}
 .ringWrap{position:relative;width:92px;height:92px;flex:none}
 .ringWrap svg{transform:rotate(-90deg)}
 .ringWrap .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
 #stats .big{font-size:1.25rem;font-weight:800}#stats .lbl{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-#depositBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:118px;font-size:1.15rem;padding:18px 40px;box-shadow:0 14px 40px rgba(232,180,100,.45)}
-#depositBtn:hover{transform:translateX(-50%) translateY(-2px)}
-#timeMachine{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;width:min(880px,94vw);padding:12px 22px 14px}
+#dock{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;width:min(920px,96vw);padding:10px 16px 12px;display:flex;flex-direction:column;gap:8px}
+#dockRow{display:flex;gap:10px;align-items:center;justify-content:center}
+#depositBtn{font-size:1.08rem;padding:14px 36px;box-shadow:0 14px 40px rgba(232,180,100,.45);display:inline-flex;gap:9px;align-items:center}
+#timeMachine{width:100%}
+#timeMachine.hiddenTM{display:none}
+.ic{width:20px;height:20px;flex:none}.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;gap:7px;align-items:center}.chip .ic{width:15px;height:15px;color:var(--brass)}
+#debugBar{position:fixed;z-index:45;top:76px;left:50%;transform:translateX(-50%);width:min(640px,94vw);padding:12px 18px;display:flex;gap:12px;align-items:center}
+#debugBar input{flex:1;margin:0}
 #timeMachine .tmEnds{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted,#C9C2B4);margin-top:2px}.tmEnds #tmEnd{color:var(--sage);font-weight:800}.tmHead{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;font-weight:700}
 #tmLabel{color:var(--brass)}
 input[type=range]{-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--sage),var(--brass),var(--terra));padding:0;border:0;margin-top:10px}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--paper);border:4px solid var(--brass);cursor:grab;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--paper);border:4px solid var(--brass);cursor:grab}
-#drawerBtn{position:absolute;right:16px;bottom:118px}
+#drawerBtn{display:inline-flex;gap:8px;align-items:center}
 /* drawer */
 #drawer{position:fixed;z-index:22;top:76px;right:16px;width:min(400px,94vw);max-height:calc(100dvh - 210px);display:flex;flex-direction:column;padding:0;overflow:hidden;transition:transform .35s,opacity .35s}
 #drawer.closed{transform:translateX(30px);opacity:0;pointer-events:none}
@@ -105,13 +111,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 @media(max-width:760px){
  #landing{align-items:flex-end;padding:14px}#landing .card{padding:24px}
  #stats{bottom:auto;top:158px;left:12px;padding:10px 14px;gap:10px}.ringWrap{width:64px;height:64px}.ringWrap svg{width:64px;height:64px}.ringWrap .pct{font-size:.82rem}#stats .big{font-size:1rem}
- #depositBtn{bottom:132px;padding:15px 30px;font-size:1.05rem;z-index:3}
- #drawerBtn{bottom:204px;right:12px}
+ #depositBtn{padding:13px 24px;font-size:1rem}
+ #dock{bottom:8px;padding:8px 12px 10px}
+ #stats{top:150px}
  #topLeft{max-width:64vw}#stageName{font-size:.68rem}#topLeft h2{font-size:1.1rem}
  #drawer{top:auto;bottom:0;right:0;left:0;width:100%;max-height:62dvh;border-radius:24px 24px 0 0}
  #drawer.closed{transform:translateY(40px)}
  #topLeft{top:12px;left:12px;padding:10px 16px}#topRight{top:12px;right:12px}
- #timeMachine{bottom:10px;padding:10px 16px}
  .styleGrid{grid-template-columns:1fr 1fr 1fr}
 }
 </style></head><body>
@@ -119,18 +125,18 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <div class="vignette" id="vignette"></div><div class="grain" id="grain"></div>
 
 <div id="loader"><svg class="blueprint" viewBox="0 0 420 240"><rect x="110" y="110" width="200" height="110"/><path d="M90 112 L210 30 L330 112"/><rect x="190" y="160" width="42" height="60"/><rect x="132" y="132" width="36" height="36"/><rect x="254" y="132" width="36" height="36"/><circle cx="210" cy="78" r="16"/><path d="M30 220 H390 M60 220 v-40 M360 220 v-40"/></svg>
-<div class="serif" style="font-size:1.6rem">Keystone V2</div><div class="muted" id="loadMsg">Drawing the blueprint…</div><div class="bar"><i id="loadBar"></i></div></div>
+<div class="serif" style="font-size:1.6rem">Keystone V3</div><div class="muted" id="loadMsg">Drawing the blueprint…</div><div class="bar"><i id="loadBar"></i></div></div>
 
 <div id="fallback2d" class="hidden"><h2 class="serif" style="font-size:2rem">Your home, in blueprint</h2>
 <svg width="320" height="220" viewBox="0 0 320 220"><rect x="80" y="100" width="160" height="100" fill="#C8644A"/><path d="M60 102 L160 30 L260 102 Z" fill="#8a4a38"/><rect x="142" y="148" width="36" height="52" fill="#0E1420"/><rect x="98" y="120" width="30" height="30" fill="#E8B464"/><rect x="194" y="120" width="30" height="30" fill="#E8B464"/><rect x="20" y="200" width="280" height="8" fill="#8FB996"/></svg>
 <p class="muted">WebGL is unavailable, so here is the illustrated progress view. Your savings still count.</p><div id="fbPct" class="serif" style="font-size:2.4rem;color:var(--brass)">0%</div></div>
 
 <section id="landing"><div class="card glass">
-<div class="row"><div class="logoMark" id="logoMark"></div><div><div class="eyebrow">Keystone · V2</div><div class="muted" style="font-size:.85rem">A living home for your savings goal — enhanced edition</div></div></div>
+<div class="row"><div class="logoMark" id="logoMark"></div><div><div class="eyebrow">Keystone · V3</div><div class="muted" style="font-size:.85rem">A living home for your savings goal — funded-home edition</div></div></div>
 <h1>Every deposit<br>lays a <em>brick.</em></h1>
 <p>Keystone turns a house savings goal into a living 3D home that builds itself with every deposit — from survey stakes to warm windows and keys at the door.</p>
 <div class="row" style="margin-top:22px"><button id="startBtn">Start my home</button><button id="demoBtn" class="ghost">Try the demo</button></div>
-<div class="chips"><span class="chip">🏗️ 10 build stages</span><span class="chip">⏳ Time Machine forecast</span><span class="chip">🤖 AI Foreman</span><span class="chip">🔥 Streaks</span><span class="chip">📮 Postcard export</span></div>
+<div class="chips"><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>10 build stages</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Machine forecast</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></span>AI Foreman</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.5 0-3-2-5.5-3.5-7C14 6 13 4 13 2c-3 2-5 4.5-5 7-1-.5-1.8-1.3-2.3-2.5C4.7 8.2 5 9.6 5 11c0 1-.3 1.8-.8 2.6C3.6 14.7 5 22 12 22Z"/></svg></span>Streaks</span><span class="chip"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Postcard export</span></div>
 </div></section>
 
 <section id="onboard" class="hidden"><div class="card glass">
@@ -142,13 +148,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <div id="hud" class="hidden">
  <div id="topLeft" class="glass"><div id="stageName">The Plot</div><h2 id="dreamName" class="serif">My Home</h2><div class="muted" id="dreamSub" style="font-size:.85rem"></div></div>
- <div id="topRight"><button class="iconBtn" id="soundBtn" title="Sound">🔊</button><button class="iconBtn" id="photoBtn" title="Photo mode">📷</button><button class="iconBtn" id="settingsBtn" title="Settings">⚙️</button></div>
+ <div id="topRight"><button class="iconBtn" id="soundBtn" title="Sound"><span class="ic"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span></button><button class="iconBtn" id="photoBtn" title="Photo mode"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button><button class="iconBtn" id="settingsBtn" title="Settings"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg></span></button></div>
  <div id="stats" class="glass"><div class="ringWrap"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="rgba(244,239,230,.15)" stroke-width="9"/><circle id="ring" cx="46" cy="46" r="40" fill="none" stroke="#E8B464" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/></svg><div class="pct num" id="pct">0%</div></div>
  <div><div class="lbl">Saved</div><div class="big num" id="savedAmt">—</div><div class="lbl" style="margin-top:6px">Remaining</div><div class="num" id="remainAmt">—</div><div class="lbl" style="margin-top:6px">Estimated keys</div><div class="num" id="etaAmt" style="color:var(--sage);font-weight:700">—</div></div></div>
- <button id="depositBtn">＋ Add deposit</button>
- <button id="drawerBtn" class="ghost">📒 Ledger &amp; tools</button>
- <div id="timeMachine" class="glass"><div class="tmHead"><span>⏳ Time Machine</span><span id="tmLabel">Today</span><span id="tmDate" class="muted"></span></div>
- <input type="range" id="tmSlider" min="0" max="120" value="0" step="1" aria-label="Time Machine"><div class="tmEnds"><span id="tmStart">Today</span><span id="tmEnd">🔑 Keys</span></div></div>
+ <div id="dock" class="glass"><div id="dockRow"><button id="depositBtn"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Add deposit</button>
+ <button id="drawerBtn" class="ghost"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Ledger &amp; tools</button></div>
+ <div id="timeMachine"><div class="tmHead"><span style="display:inline-flex;gap:7px;align-items:center"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Machine</span><span id="tmLabel">Today</span><span id="tmDate" class="muted"></span></div>
+ <input type="range" id="tmSlider" min="0" max="120" value="0" step="1" aria-label="Time Machine"><div class="tmEnds"><span id="tmStart">Today</span><span id="tmEnd">Keys</span></div></div></div>
 </div>
 
 <aside id="drawer" class="glass closed"><div class="tabs">
@@ -170,16 +176,19 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <div class="row" style="justify-content:space-between"><h2 class="serif" style="font-size:1.8rem">Settings</h2><button class="ghost small" id="setClose">Close</button></div>
 <div id="settingsBody"></div></div></div>
 
-<div id="photoBar" class="glass hidden"><span style="font-weight:800">📷 Photo mode</span>
+<div id="photoBar" class="glass hidden"><span style="font-weight:800;display:inline-flex;gap:7px;align-items:center"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Photo mode</span>
 <button class="small ghost" data-sky="dawn">Dawn</button><button class="small ghost" data-sky="noon">Noon</button><button class="small ghost" data-sky="golden">Golden</button><button class="small ghost" data-sky="night">Night</button>
 <button class="small" id="postcardBtn">Download postcard</button><button class="small ghost" id="photoExit">Exit</button></div>
 
 <div id="stageBanner" class="hidden"><p id="bannerKicker">Milestone reached</p><h2 id="bannerTitle">Ground Broken</h2><button class="ghost" id="bannerSkip">Skip ▸</button></div>
 <div id="toast"></div>
+<div id="debugBar" class="glass hidden"><b>Debug</b><input type="range" id="debugSlider" min="0" max="100" value="38" step="1"><span id="debugLabel" class="num">38%</span></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+const ICON_VOL="<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M11 5 6 9H3v6h3l5 4V5Z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/></svg></span>";
+const ICON_X="<span class=\"ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M11 5 6 9H3v6h3l5 4V5Z\"/><path d=\"m16 9 6 6M22 9l-6 6\"/></svg></span>";
 const REPO="https://cdn.jsdelivr.net/gh/Aijaz123321/KeystoneMakeItHappen@main/";
 const RAW="https://raw.githubusercontent.com/Aijaz123321/KeystoneMakeItHappen/main/";
 const asset=p=>REPO+p;
@@ -195,9 +204,11 @@ let db=null;
 function defaultSettings(){return{quality:"auto",bloom:true,ao:true,reflections:true,shadows:true,particles:true,sky:"clock",rain:false,master:.9,music:.35,effects:.7,ambience:.5,muted:false,hideAmounts:false,reducedMotion:false,largerText:false,highContrast:false}}
 function loadDB(){try{db=JSON.parse(localStorage.getItem(DB_KEY))}catch(e){db=null}
  if(!db||!db.goals)db={goals:[],entries:[],milestones:[],settings:defaultSettings(),advice:[],activeGoalId:null};
- db.settings=Object.assign(defaultSettings(),db.settings||{});return db}
+ db.settings=Object.assign(defaultSettings(),db.settings||{});
+ db.goals.forEach(g=>{if(g.fundedAt===undefined)g.fundedAt=null;if(g.lockedPrice===undefined)g.lockedPrice=null;if(g.celebratedFundedAt===undefined)g.celebratedFundedAt=null});
+ return db}
 function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(db));return true}catch(e){return false}}
-loadDB();
+loadDB();db.goals.forEach(g=>syncFunding(g));
 const goal=()=>db.goals.find(g=>g.id===db.activeGoalId)||null;
 const entriesOf=id=>db.entries.filter(e=>e.goalId===id).sort((a,b)=>a.date<b.date?1:-1);
 function savedMinor(g){let s=g.startingSavings;for(const e of db.entries)if(e.goalId===g.id)s+=e.type==="deposit"?e.amount:-e.amount;return Math.max(0,s)}
@@ -207,22 +218,37 @@ function forecast(saved,target,monthly,risePct){ // all minor units; returns mon
 function monthlyNeeded(saved,target,risePct,months){if(months<=0)return Math.max(0,target-saved);
  return Math.max(0,Math.ceil((target*Math.pow(1+risePct/100,months/12)-saved)/months))}
 function stageForRatio(r){const pr=clamp(r,0,1);let st=STAGES[0];STAGES.forEach(s=>{if(pr>=s.p)st=s});return st}
-function dashboard(g){const saved=savedMinor(g),target=g.targetPrice,progress=clamp(saved/target,0,1),ratio=saved/target;
- const months=forecast(saved,target,g.monthlyPlan,g.priceRisePct);
+function effectivePrice(g){return g.lockedPrice||g.targetPrice}
+function syncFunding(g){if(!g)return false;const saved=savedMinor(g);let changed=false;
+ if(g.fundedAt&&saved<(g.lockedPrice||g.targetPrice)){g.fundedAt=null;g.lockedPrice=null;g.celebratedFundedAt=null;changed=true}
+ if(!g.fundedAt&&saved>=g.targetPrice){g.fundedAt=new Date().toISOString();g.lockedPrice=g.targetPrice;changed=true}
+ if(changed)saveDB();return changed}
+function dashboard(g){syncFunding(g);const saved=savedMinor(g),target=effectivePrice(g),funded=!!g.fundedAt;
+ const progress=funded?1:clamp(saved/target,0,1),ratio=saved/target;
+ const months=funded?0:forecast(saved,g.targetPrice,g.monthlyPlan,g.priceRisePct);
  const eta=months===null?null:new Date(new Date().getFullYear(),new Date().getMonth()+months,1);
  let stage=STAGES[0],stageIdx=0;STAGES.forEach((s,i)=>{if(progress>=s.p){stage=s;stageIdx=i}});
- return{saved,target,remaining:Math.max(0,target-saved),progress,ratio,months,eta,stage,stageIdx}}
+ return{saved,target,remaining:Math.max(0,target-saved),progress,ratio,months,eta,stage,stageIdx,funded,fundedAt:g.fundedAt||null}}
+/* Single source of truth for what the house shows. Preview never writes. */
+function getDisplayProgress(g,monthsAhead){const d=dashboard(g);const m=Math.max(0,monthsAhead||0);
+ if(d.funded||m===0)return{ratio:Math.min(d.ratio,3.6),progress:d.progress,saved:d.saved,price:d.target,funded:d.funded,preview:false,stage:d.stage};
+ const savedP=Math.max(d.saved,d.saved+g.monthlyPlan*m);
+ const priceP=g.targetPrice*Math.pow(1+g.priceRisePct/100,m/12);
+ const ratioP=savedP/g.targetPrice;
+ return{ratio:Math.min(ratioP,3.6),progress:clamp(savedP/priceP,0,1),saved:savedP,price:priceP,funded:savedP>=priceP,preview:true,stage:stageForRatio(ratioP)}}
 function streak(g){const days=new Set(db.entries.filter(e=>e.goalId===g.id&&e.type==="deposit").map(e=>e.date.slice(0,10)));
  let s=0,d=new Date();const key=x=>x.toISOString().slice(0,10);
  if(!days.has(key(d)))d.setDate(d.getDate()-1);
  while(days.has(key(d))){s++;d.setDate(d.getDate()-1)}return s}
-function createGoal(o){const g={id:uid(),ownerId:"me",createdAt:new Date().toISOString(),...o};db.goals.push(g);db.activeGoalId=g.id;saveDB();return g}
+function createGoal(o){const g={id:uid(),ownerId:"me",createdAt:new Date().toISOString(),fundedAt:null,lockedPrice:null,celebratedFundedAt:null,...o};db.goals.push(g);db.activeGoalId=g.id;syncFunding(g);saveDB();return g}
 function addEntry(goalId,type,amountMinor,date,note,requestId){
  if(requestId&&db.entries.some(e=>e.requestId===requestId))return{entry:db.entries.find(e=>e.requestId===requestId),duplicate:true};
  if(!(amountMinor>0))throw new Error("Amount must be positive");
  const e={id:uid(),goalId,type,amount:Math.round(amountMinor),date:date||new Date().toISOString(),note:note||"",requestId:requestId||uid()};
- db.entries.push(e);if(!saveDB()){db.entries=db.entries.filter(x=>x.id!==e.id);throw new Error("save-failed")}return{entry:e}}
-function deleteEntry(id){db.entries=db.entries.filter(e=>e.id!==id);saveDB()}
+ db.entries.push(e);if(!saveDB()){db.entries=db.entries.filter(x=>x.id!==e.id);throw new Error("save-failed")}
+ const gg=db.goals.find(x=>x.id===goalId);if(gg)syncFunding(gg);return{entry:e}}
+function deleteEntry(id){const e=db.entries.find(x=>x.id===id);db.entries=db.entries.filter(x=>x.id!==id);saveDB();
+ if(e){const gg=db.goals.find(x=>x.id===e.goalId);if(gg)syncFunding(gg)}}
 function resetDemo(){const old=db.goals.find(g=>g.demo);
  if(old){db.entries=db.entries.filter(e=>e.goalId!==old.id);db.milestones=db.milestones.filter(m=>m.goalId!==old.id);db.advice=db.advice.filter(a=>a.goalId!==old.id);db.goals=db.goals.filter(g=>g.id!==old.id)}
  const target=12000000*100; // PKR 12,000,000 in minor units
@@ -263,7 +289,7 @@ function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitA
  ambEl=new Audio();ambEl.loop=true;ambEl.crossOrigin="anonymous";applyVolumes()}
 function applyVolumes(){const s=db.settings,m=s.muted?0:s.master;
  if(bgmEl)bgmEl.volume=m*s.music;if(ambEl)ambEl.volume=m*s.ambience;
- $("soundBtn").textContent=s.muted?"🔇":"🔊"}
+ $("soundBtn").innerHTML=s.muted?ICON_X:ICON_VOL}
 function startAudio(){initAudio();if(AC&&AC.state==="suspended")AC.resume();
  if(!audioOn){audioOn=true;bgmEl.play().catch(()=>{});setAmbience(currentSky)}applyVolumes()}
 function setAmbience(sky){if(!ambEl)return;const night=sky==="night";
@@ -298,7 +324,7 @@ function toast(msg,ms=3200){const t=$("toast");t.textContent=msg;t.classList.add
 /* ---------- 3D world ---------- */
 let renderer,scene,camera,sun,hemi,skyMat,stars,houseGroup,parts=[],brickMesh,brickData=[],tileMesh,tileData=[];
 let displayP=1,targetP=1,realRatio=1,previewMonths=0,previewing=false,currentSky="golden",style="courtyard";
-let camTheta=.45,camPhi=1.2,camDist=29,camTarget=new THREE.Vector3(0,2.9,0),autoOrbit=true,cinematic=0;
+let camTheta=.5,camPhi=1.31,camDist=27,camTarget=new THREE.Vector3(0,3.1,0),autoOrbit=true,cinematic=0;
 let particles={},coins=[],windowMats=[],lampGlows=[],godRays=[],clouds=[],birds=[],butterflies=[],foreman3d,craneArm,pondMat,grassMat,holoRing,keysGroup,smokePuffs=[],workersGroup=null;
 let texLoaded=0,texTotal=7,fpsEMA=60,qualityLevel=2,lastFrame=performance.now(),clockT=0;
 const SKIES={dawn:{top:0x35507a,bot:0xf2b27a,sun:0xffc38a,sunI:1.15,hemi:.55,fog:0xe8b48c,ang:.5,elev:.22,stars:0},
@@ -330,11 +356,11 @@ function init3D(){
  renderer.setSize(innerWidth,innerHeight);c.appendChild(renderer.domElement);
  renderer.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();showFallback()});
  scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe9a06b,55,150);
- camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.1,400);
+ camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,400);
  skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{
-  top:{value:new THREE.Color(0x2c4a72)},bot:{value:new THREE.Color(0xf6a55c)},sunDir:{value:new THREE.Vector3(0,.3,-1)},sunCol:{value:new THREE.Color(0xffb36b)}},
+  top:{value:new THREE.Color(0x2c4a72)},bot:{value:new THREE.Color(0xf6a55c)},sunDir:{value:new THREE.Vector3(0,.3,-1)},sunCol:{value:new THREE.Color(0xffb36b)},skyTex:{value:null},texMix:{value:0}},
   vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-  fragmentShader:"varying vec3 vP;uniform vec3 top,bot,sunDir,sunCol;void main(){vec3 d=normalize(vP);float h=clamp(d.y*2.1+.05,0.,1.);vec3 c=mix(bot,top,pow(h,.75));float s=max(dot(d,normalize(sunDir)),0.);c+=sunCol*(pow(s,220.)*1.6+pow(s,10.)*.35);gl_FragColor=vec4(c,1.);}"});
+  fragmentShader:"varying vec3 vP;uniform vec3 top,bot,sunDir,sunCol;uniform sampler2D skyTex;uniform float texMix;void main(){vec3 d=normalize(vP);float h=clamp(d.y*2.1+.05,0.,1.);vec3 c=mix(bot,top,pow(h,.75));vec2 uv=vec2(atan(d.z,d.x)/6.2831+.5,clamp(d.y*.5+.5,0.,1.));vec3 tx=texture2D(skyTex,uv).rgb;c=mix(c,tx*vec3(1.05,.92,.8),texMix*smoothstep(-.05,.35,d.y));float s=max(dot(d,normalize(sunDir)),0.);c+=sunCol*(pow(s,220.)*1.6+pow(s,10.)*.35);gl_FragColor=vec4(c,1.);}"});
  scene.add(new THREE.Mesh(new THREE.SphereGeometry(220,32,18),skyMat));
  // stars
  const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<900;i++){const a=Math.random()*6.28,e=Math.random()*1.3+.1,r=200;
@@ -344,17 +370,17 @@ function init3D(){
  scene.add(stars);
  hemi=new THREE.HemisphereLight(0xcfe4ff,0x6b5a44,.55);scene.add(hemi);
  sun=new THREE.DirectionalLight(0xffb36b,1.35);sun.castShadow=true;
- sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-26;sun.shadow.camera.right=26;
- sun.shadow.camera.top=26;sun.shadow.camera.bottom=-26;sun.shadow.bias=-.0004;scene.add(sun);scene.add(sun.target);
+ sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-19;sun.shadow.camera.right=19;
+ sun.shadow.camera.top=19;sun.shadow.camera.bottom=-19;sun.shadow.camera.far=140;sun.shadow.normalBias=.03;sun.shadow.bias=-.0004;scene.add(sun);scene.add(sun.target);
  const fill=new THREE.DirectionalLight(0x8fb8d8,.3);fill.position.set(-30,20,-20);scene.add(fill);
  buildWorld();applySky(skyFromSettings(),true);applyQuality();
  addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
  // drag orbit + wheel zoom
  let drag=null;c.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};autoOrbit=false});
  addEventListener("pointermove",e=>{if(!drag)return;camTheta-=(e.clientX-drag.x)*.005;
-  camPhi=clamp(camPhi-(e.clientY-drag.y)*.004,.35,1.45);drag={x:e.clientX,y:e.clientY}});
+  camPhi=clamp(camPhi-(e.clientY-drag.y)*.004,.95,1.42);drag={x:e.clientX,y:e.clientY}});
  addEventListener("pointerup",()=>drag=null);
- c.addEventListener("wheel",e=>{camDist=clamp(camDist+e.deltaY*.02,12,46)},{passive:true});
+ c.addEventListener("wheel",e=>{camDist=clamp(camDist+e.deltaY*.02,16,42)},{passive:true});
  requestAnimationFrame(loop);
 }
 function showFallback(){$("fallback2d").classList.remove("hidden");$("loader").classList.add("done");
@@ -362,6 +388,7 @@ function showFallback(){$("fallback2d").classList.remove("hidden");$("loader").c
 function skyFromSettings(){const s=db.settings.sky;if(s!=="clock")return s;
  const h=new Date().getHours();return h<6?"night":h<9?"dawn":h<16?"noon":h<19?"golden":"night"}
 function applySky(name,instant){currentSky=name;const k=SKIES[name];if(!scene)return;
+ if(window.__skyTex&&window.__skyTex.image){skyMat.uniforms.skyTex.value=window.__skyTex;skyMat.uniforms.texMix.value=name==="night"?.12:name==="noon"?.25:.55}
  skyMat.uniforms.top.value.setHex(k.top);skyMat.uniforms.bot.value.setHex(k.bot);
  skyMat.uniforms.sunCol.value.setHex(k.sun);
  const sd=new THREE.Vector3(Math.cos(k.ang)*Math.cos(k.elev),Math.sin(k.elev),Math.sin(k.ang)*Math.cos(k.elev));
@@ -378,11 +405,11 @@ let MATS={};
 function buildWorld(){
  const texBrick=loadTex("assets/img/tex-brick.jpg",3,2),texPlaster=loadTex("assets/img/tex-plaster.jpg",2,2),
   texRoof=loadTex("assets/img/tex-roof.jpg",4,3),texWood=loadTex("assets/img/tex-wood.jpg",2,2),
-  texGrass=loadTex("assets/img/tex-grass.jpg",15,15),texSky=loadTex("assets/img/sky-golden.jpg",1,1),
-  texLogo=loadTex("assets/img/logo.jpg",1,1);
- MATS={brick:mat({map:texBrick,color:0xdde3ea,roughness:.92}),brickPlain:mat({color:0xa86a52,roughness:.95}),
-  plaster:mat({map:texPlaster,roughness:.9}),roof:mat({map:texRoof,color:0xd8dee6,roughness:.85}),
-  wood:mat({map:texWood,roughness:.8}),darkWood:mat({color:0x5d4030,roughness:.85}),
+  texGrass=loadTex("assets/img/tex-grass.jpg",15,15),texSky=loadTex("assets/img/sky-golden.jpg",1,1);texSky.mapping=THREE.EquirectangularReflectionMapping;window.__skyTex=texSky;const _x=loadTex("assets/img/logo.jpg",1,1);
+  
+ MATS={brick:mat({map:texBrick,bumpMap:texBrick,bumpScale:.6,color:0xffe9d6,roughness:.92}),brickPlain:mat({color:0xb4714f,roughness:.95}),
+  plaster:mat({map:texPlaster,bumpMap:texPlaster,bumpScale:.25,roughness:.9}),roof:mat({map:texRoof,bumpMap:texRoof,bumpScale:.5,color:0xffe4cc,roughness:.85}),
+  wood:mat({map:texWood,bumpMap:texWood,bumpScale:.3,roughness:.8}),darkWood:mat({color:0x5d4030,roughness:.85}),
   concrete:mat({color:0xb9b4aa,roughness:.95}),soil:mat({color:0x6e4f35,roughness:1}),
   brass:mat({color:0xE8B464,roughness:.35,metalness:.75}),terra:mat({color:0xC8644A,roughness:.8}),
   sage:mat({color:0x8FB996,roughness:.9}),stone:mat({color:0x9a958c,roughness:.95}),
@@ -391,16 +418,21 @@ function buildWorld(){
   leaf2:mat({color:0x3c6e34,roughness:.95,flatShading:true}),
   trunk:mat({color:0x5d4632,roughness:1})};
  // distant hills + ground
- const ground=new THREE.Mesh(new THREE.CircleGeometry(90,48),mat({map:texGrass,color:0xcfe0bd,roughness:1}));
+ const gGeo=new THREE.CircleGeometry(90,64);{const pos=gGeo.attributes.position,cols=[];
+  for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i);
+   const n=Math.sin(x*.35)*Math.cos(y*.3)+Math.sin((x+y)*.13)*.7;
+   const c=n>.75?[.48,.38,.26]:n<-.9?[.55,.52,.46]:[.62,.72,.5];cols.push(c[0],c[1],c[2])}
+  gGeo.setAttribute("color",new THREE.Float32BufferAttribute(cols,3))}
+ const ground=new THREE.Mesh(gGeo,mat({map:texGrass,vertexColors:true,roughness:1}));
  ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
  for(let i=0;i<9;i++){const a=i/9*6.28+.4,h=new THREE.Mesh(new THREE.ConeGeometry(22+Math.random()*14,10+Math.random()*9,7),
    mat({color:0x66785f,roughness:1,flatShading:true}));
   h.position.set(Math.cos(a)*104,.5,Math.sin(a)*104);h.scale.y=.62;scene.add(h)}
  // neighbouring home silhouettes on the horizon
- for(let i=0;i<14;i++){const a=i/14*6.28+.25,r=64+((i*37)%22);
+ for(let i=0;i<14;i++){const a=i/14*6.28+.25,r=78+((i*37)%20);
   if(Math.abs(Math.sin(a))<.25&&Math.cos(a)>0)continue;
   const nb=new THREE.Group();nb.position.set(Math.cos(a)*r,0,Math.sin(a)*r);nb.rotation.y=-a+1.57;
-  const tone=[0x8a7a68,0x7d7468,0x94826c,0x6f7a72][i%4];
+  const tone=[0x6e6257,0x655c50,0x746552,0x5c665e][i%4];
   const bw=6+((i*13)%4),bh=4+((i*7)%3);
   const body=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,6),mat({color:tone,roughness:1}));
   body.position.y=bh/2;nb.add(body);
@@ -418,15 +450,11 @@ function buildWorld(){
  // contact shadow blob (AO approximation)
  const blob=new THREE.Mesh(new THREE.CircleGeometry(10,32),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.22,depthWrite:false}));
  blob.rotation.x=-Math.PI/2;blob.position.y=.04;blob.name="aoBlob";scene.add(blob);
+ const pad=new THREE.Mesh(new THREE.CircleGeometry(8.6,40),mat({color:0x9a8a72,roughness:1}));
+ pad.rotation.x=-Math.PI/2;pad.position.y=.035;pad.receiveShadow=true;pad.name="workPad";scene.add(pad);
  houseGroup=new THREE.Group();scene.add(houseGroup);
- buildHouse();buildGarden();buildProps();buildParticles();buildForeman();buildWorkers();buildCloudsBirds();
- // hologram ring for time machine
- holoRing=new THREE.Mesh(new THREE.TorusGeometry(11.5,.09,10,80),
-  new THREE.MeshBasicMaterial({color:0xE8B464,transparent:true,opacity:0}));
- holoRing.rotation.x=Math.PI/2;holoRing.position.y=.4;scene.add(holoRing);
- const dome=new THREE.Mesh(new THREE.SphereGeometry(12.5,32,16,0,6.28,0,1.45),
-  new THREE.MeshBasicMaterial({color:0xE8B464,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
- dome.name="holoDome";scene.add(dome);
+ buildHouse();buildGarden();buildProps();buildParticles();buildWorkers();buildCloudsBirds();
+ // V3: no hologram dome/ring helpers — preview is the house itself
 }
 function tree(x,z,s,at){const g=new THREE.Group();g.position.set(x,0,z);
  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.2*s,.38*s,2.9*s,9),MATS.trunk);
@@ -473,14 +501,14 @@ function buildHouse(){
   const off=row%2?.31:0;
   for(let x=-W/2+.31+off;x<W/2;x+=.64){[D/2,-D/2].forEach(z=>{if(!doorGap(x,z,y)&&!winGap(x,z,y))positions.push([x,y,z,0,floor])})}
   for(let z=-D/2+.31+off;z<D/2;z+=.64){[W/2,-W/2].forEach(x=>{if(!winGap(x,z,y))positions.push([x,y,z,Math.PI/2,floor])})}}
- brickMesh=new THREE.InstancedMesh(brickGeo,mat({map:MATS.brick.map,color:0xf4e4d2,roughness:.92}),positions.length);
+ brickMesh=new THREE.InstancedMesh(brickGeo,mat({map:MATS.brick.map,bumpMap:MATS.brick.map,bumpScale:.5,color:0xffe9d6,roughness:.92}),positions.length);
  brickMesh.castShadow=true;brickMesh.receiveShadow=true;
  const col=new THREE.Color();
  positions.forEach((p,i)=>{const t=p[4]===0?.15+ (p[1]/(floorH))*.22 : .40+((p[1]-floorH)/floorH)*.14;
   brickData.push({x:p[0],y:p[1],z:p[2],rot:p[3],at:clamp(t,0,.56),seed:Math.random()});
-  col.setRGB(.8+Math.random()*.16,.87+Math.random()*.11,.9+Math.random()*.1);
+  col.setRGB(.92+Math.random()*.14,.8+Math.random()*.12,.72+Math.random()*.1);
   brickMesh.setColorAt(i,col)});
- houseGroup.add(brickMesh);
+ brickMesh.count=positions.length;brickMesh.frustumCulled=false;houseGroup.add(brickMesh);
  // plaster skin upper band + trim (appears 75-90)
  const skin=new THREE.Group();
  [[0,D/2+.19,W,.35],[0,-D/2-.19,W,.35]].forEach(p=>box(p[2],.5,p[3],MATS.plaster,p[0],floorH*2+.95,p[1],skin));
@@ -496,9 +524,16 @@ function buildHouse(){
  box(.5,13,.5,MATS.terra,0,6.5,0,crane);
  craneArm=new THREE.Group();craneArm.position.y=12.6;crane.add(craneArm);
  box(13,.4,.4,MATS.terra,4.5,0,0,craneArm);box(3,.4,.4,MATS.ink,-2.6,0,0,craneArm);
- const cable=box(.05,6,.05,MATS.ink,9.5,-3,0,craneArm);
- box(1.4,.7,1,MATS.brickPlain,9.5,-6.4,0,craneArm);
+ const cable=box(.05,6,.05,MATS.ink,9.5,-3,0,craneArm);cable.name="craneCable";
+ const load=box(1.4,.7,1,MATS.brickPlain,9.5,-6.4,0,craneArm);load.name="craneLoad";
+ box(1.7,.18,1.25,MATS.wood,9.5,-6.85,0,craneArm);
  houseGroup.add(crane);part(crane,.40,2);
+ // interior floor slabs + warm interior light at completion
+ const floor1=new THREE.Group();const f1=box(W-.5,.18,D-.5,MATS.wood,0,.78,0,floor1);f1.receiveShadow=true;
+ houseGroup.add(floor1);part(floor1,.25,.8);
+ const floor2=new THREE.Group();const f2=box(W-.5,.18,D-.5,MATS.wood,0,floorH+.78,0,floor2);f2.receiveShadow=true;
+ houseGroup.add(floor2);part(floor2,.48,.8);
+ const warm=new THREE.PointLight(0xffb36b,0,16,1.6);warm.position.set(0,4.2,1.5);warm.name="warmLight";houseGroup.add(warm);
  buildFacade(W,D,floorH);
  buildRoofAndOpenings(W,D,floorH);buildBeyond(W,D,floorH);
 }
@@ -598,7 +633,7 @@ function buildRoofAndOpenings(W,D,floorH){
  for(let side=-1;side<=1;side+=2)for(let row=0;row<8;row++)for(let x=-W/2-.3;x<W/2+.4;x+=.8){
   const t=row/7;tiles.push({x:x+(row%2?.2:0),y:topY+.35+t*2.05,z:side*(D/2+.55)*(1-t),rot:side*.72,at:.60+t*.09,seed:Math.random()})}
  tileMesh=new THREE.InstancedMesh(tileGeo,mat({map:MATS.roof.map,color:0xdfe4ea,roughness:.85}),tiles.length);
- tileMesh.castShadow=true;tileData=tiles;houseGroup.add(tileMesh);
+ tileMesh.castShadow=true;tileMesh.count=tiles.length;tileMesh.frustumCulled=false;tileData=tiles;houseGroup.add(tileMesh);
  // ridge caps + finials for pitched roofs (courtyard & cottage)
  const ridge=new THREE.Group();
  for(let x=-W/2-.2;x<=W/2+.25;x+=.82){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.8,10,1,false,0,Math.PI),MATS.terra);
@@ -681,6 +716,7 @@ function buildRoofAndOpenings(W,D,floorH){
   berry.position.set(Math.cos(a)*.34,2.95+Math.sin(a)*.34,D/2+.5);open.add(berry)}
  const knob=new THREE.Mesh(new THREE.SphereGeometry(.11,12,10),MATS.brass);knob.position.set(.55,2.05,D/2+.38);open.add(knob);
  box(3.4,.22,1.8,MATS.stone,0,.82,D/2+1,open);box(3.8,.18,2.2,MATS.stone,0,.6,D/2+1.2,open);
+ const bev=box(3.5,.09,.24,MATS.plaster,0,.96,D/2+1.86,open);bev.rotation.x=.6;const bev2=box(3.9,.09,.24,MATS.plaster,0,.72,D/2+2.26,open);bev2.rotation.x=.6;
  [-1.5,1.5].forEach(x=>box(.22,2.9,.22,MATS.wood,x,2.3,D/2+1.7,open));
  const porchRoof=box(3.9,.16,2.3,MATS.roof,0,3.85,D/2+1.1,open);porchRoof.rotation.x=.18;
  houseGroup.add(open);part(open,.75,1.2);
@@ -710,11 +746,11 @@ function buildRoofAndOpenings(W,D,floorH){
  houseGroup.add(keysGroup);part(keysGroup,.985,.8);
  // god-ray cones from roof at golden hour
  [-3,0,3].forEach(x=>{const cone=new THREE.Mesh(new THREE.ConeGeometry(2.4,13,18,1,true),
-   new THREE.MeshBasicMaterial({color:0xffc98a,transparent:true,opacity:.035,side:THREE.DoubleSide,depthWrite:false}));
+   new THREE.MeshBasicMaterial({color:0xffc98a,transparent:true,opacity:.016,side:THREE.DoubleSide,depthWrite:false}));
   cone.position.set(x-4,7,2);cone.rotation.z=.65;scene.add(cone);godRays.push(cone)});
 }
 let _glass=null;function glassMat(){if(_glass)return _glass;
- _glass=new THREE.MeshStandardMaterial({color:0x4a3a28,roughness:.12,metalness:.15,emissive:0xff9a3c,emissiveIntensity:.5,transparent:true,opacity:.96});
+ _glass=new THREE.MeshStandardMaterial({color:0x8fb6c9,roughness:.08,metalness:.35,envMap:window.__skyTex||null,emissive:0xff9a3c,emissiveIntensity:.5,transparent:true,opacity:.94});
  windowMats.push(_glass);return _glass}
 let _glow=null;function glowTex(){if(_glow)return _glow;const c=document.createElement("canvas");c.width=c.height=128;
  const x=c.getContext("2d"),g=x.createRadialGradient(64,64,2,64,64,64);
@@ -802,18 +838,35 @@ function buildGarden(){
  houseGroup.add(garden);part(garden,.90,1.4);
  tree(-8.6,5.4,1.25,.90);tree(10.6,-3.4,1.05,.92);tree(-11,-4.5,1.4,.94);tree(7.8,-7.6,.9,.88);
  tree(0,0,0); // noop keep counts honest
- // grass blades instanced with wind shader
- const blade=new THREE.ConeGeometry(.05,.55,4);blade.translate(0,.27,0);
- grassMat=new THREE.ShaderMaterial({uniforms:{t:{value:0}},
-  vertexShader:"uniform float t;varying float vY;void main(){vY=position.y;vec4 wp=instanceMatrix*vec4(position,1.);wp.x+=sin(t*1.8+wp.z*.7+wp.x*.5)*position.y*.22;gl_Position=projectionMatrix*modelViewMatrix*wp;}",
-  fragmentShader:"varying float vY;void main(){gl_FragColor=vec4(mix(vec3(.16,.34,.15),vec3(.45,.66,.3),vY*1.7),1.);}"});
- const grass=new THREE.InstancedMesh(blade,grassMat,2600);
+ // grass: curved alpha-cutout blade clumps, instanced, wind, exclusion zones
+ const bladeTex=(()=>{const c=document.createElement("canvas");c.width=128;c.height=128;const x=c.getContext("2d");
+  x.clearRect(0,0,128,128);for(let i=0;i<26;i++){const bx=8+Math.random()*112,bend=(Math.random()-.5)*36;
+   const grad=x.createLinearGradient(0,128,0,10);grad.addColorStop(0,"#1e4020");grad.addColorStop(1,"#4e7d38");
+   x.strokeStyle=grad;x.lineWidth=3.4;x.beginPath();x.moveTo(bx,128);
+   x.quadraticCurveTo(bx+bend*.3,70,bx+bend,8+Math.random()*34);x.stroke()}
+  const t=new THREE.CanvasTexture(c);return t})();
+ const clumpGeo=(()=>{const pos=[],uv=[],idx=[];let vi=0;
+  for(let k=0;k<3;k++){const a=k*Math.PI/3,dx=Math.cos(a)*.42,dz=Math.sin(a)*.42;
+   pos.push(-dx,0,-dz, dx,0,dz, -dx*.72,.62,-dz*.72, dx*.72,.62,dz*.72);
+   uv.push(0,0,1,0,0,1,1,1);idx.push(vi,vi+1,vi+2,vi+1,vi+3,vi+2);vi+=4}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g})();
+ grassMat=new THREE.ShaderMaterial({uniforms:{t:{value:0},map:{value:bladeTex}},transparent:false,side:THREE.DoubleSide,
+  vertexShader:"uniform float t;varying vec2 vUv;varying float vShade;void main(){vUv=uv;vec4 wp=instanceMatrix*vec4(position,1.);float sway=sin(t*1.7+wp.x*.6+wp.z*.8)*uv.y*uv.y*.09;wp.x+=sway;wp.z+=sway*.6;vShade=.62+uv.y*.38;gl_Position=projectionMatrix*modelViewMatrix*wp;}",
+  fragmentShader:"uniform sampler2D map;varying vec2 vUv;varying float vShade;void main(){vec4 c=texture2D(map,vUv);if(c.a<.45)discard;gl_FragColor=vec4(c.rgb*vShade,1.);}"});
+ const GRASS_N=4200,grass=new THREE.InstancedMesh(clumpGeo,grassMat,GRASS_N);
  const gm=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3();
- for(let i=0;i<2600;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*15;
-  e.set((Math.random()-.5)*.35,Math.random()*6.28,(Math.random()-.5)*.35);q.setFromEuler(e);
-  const s=.7+Math.random()*1.1;sc.set(s,s*.6,s);
-  gm.compose(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r),q,sc);grass.setMatrixAt(i,gm)}
- grass.name="grass";scene.add(grass);
+ let placed=0,guard=0;
+ while(placed<GRASS_N&&guard++<GRASS_N*8){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*15.2;
+  const x=Math.cos(a)*r,z=Math.sin(a)*r;
+  if(Math.abs(x)<6.6&&Math.abs(z)<5.6)continue;                 // house
+  if(Math.abs(x)<1.7&&z>4)continue;                              // path
+  if(Math.hypot(x-8.6,z-6.8)<3.3)continue;                       // pond
+  if(Math.abs(x)<5.2&&z>3.4&&z<10)continue;                      // courtyard patio
+  e.set(0,Math.random()*6.28,0);q.setFromEuler(e);
+  const sc1=.9+Math.random()*1.2;sc.set(sc1,sc1*(.45+Math.random()*.4),sc1);
+  gm.compose(new THREE.Vector3(x,0,z),q,sc);grass.setMatrixAt(placed++,gm)}
+ grass.count=placed;grass.frustumCulled=false;grass.name="grass";scene.add(grass);
 }
 function buildProps(){
  const props=new THREE.Group();props.name="props";
@@ -828,8 +881,10 @@ function buildProps(){
  // brick stacks
  [[-6.2,4.8],[7,-4.6]].forEach(p=>{for(let r=0;r<5;r++)for(let i=0;i<4;i++)
   box(.62,.3,.4,MATS.brickPlain,p[0]+(i%2)*.68,.2+r*.32,p[1]+Math.floor(i/2)*.46,props)});
+ box(1.7,.14,1.1,MATS.wood,-6.2,.07,4.8,props);box(1.7,.14,1.1,MATS.wood,7,.07,-4.6,props);
  // cement bags
- [[-7.4,-3.4],[-6.6,-3.9],[-7,-3.1]].forEach((p,i)=>{const bag=box(1.05,.34,.68,MATS.concrete,p[0],.2+i*.3,p[1],props);bag.rotation.y=i*.4});
+ [[-7.4,-3.4],[-6.6,-3.9],[-7,-3.1]].forEach((p,i)=>{const bag=box(1.05,.34,.68,MATS.concrete,p[0],.2+i*.3,p[1],props);bag.rotation.y=i*.4;
+  const lbl=box(.7,.2,.7,MATS.terra,p[0],.2+i*.3,p[1],props);lbl.rotation.y=i*.4});
  // ladder
  const lad=new THREE.Group();lad.position.set(5.3,0,4.4);lad.rotation.x=-.28;
  box(.1,5.4,.1,MATS.wood,-.35,2.7,0,lad);box(.1,5.4,.1,MATS.wood,.35,2.7,0,lad);
@@ -838,7 +893,7 @@ function buildProps(){
  box(1.9,.12,1.2,MATS.wood,-5.6,1.05,7.6,props);
  box(1.6,.04,.95,mat({color:0x2c5a86,roughness:.7}),-5.6,1.14,7.6,props);
  [[-6.4,7.1],[-4.8,7.1],[-6.4,8.1],[-4.8,8.1]].forEach(p=>box(.1,1.05,.1,MATS.darkWood,p[0],.52,p[1],props));
- houseGroup.add(props);part(props,.05,.8);props.userData.until=.9;
+ houseGroup.add(props);part(props,.05,.8);props.userData.until=.85;
 }
 function makePoints(n,color,size,opacity){const g=new THREE.BufferGeometry();
  const pos=new Float32Array(n*3);g.setAttribute("position",new THREE.BufferAttribute(pos,3));
@@ -866,6 +921,9 @@ function burstConfetti(){const p=particles.confetti,{pos,vel,life,n}=p.userData;
  for(let i=0;i<n;i++){pos.set([(Math.random()-.5)*3,7.5+Math.random()*2,4],i*3);
   vel.set([(Math.random()-.5)*7,Math.random()*6+3,(Math.random()-.5)*7],i*3);life[i]=2.4+Math.random()}
  const cols=[0xE8B464,0xC8644A,0x8FB996,0xF4EFE6];p.material.color.setHex(cols[0])}
+function burstPetals(){const p=particles.petals;if(!p)return;const{pos,vel,n}=p.userData;
+ for(let i=0;i<n;i++){pos.set([(Math.random()-.5)*14,6+Math.random()*5,3+Math.random()*6],i*3);
+  vel.set([(Math.random()-.5)*.7,-.25-Math.random()*.3,(Math.random()-.5)*.5],i*3)}}
 function burstDust(x,y,z){const p=particles.dust,{pos,vel,n}=p.userData;
  for(let i=0;i<90;i++){const j=Math.floor(Math.random()*n);
   pos.set([x+(Math.random()-.5)*4,y+Math.random(),z+(Math.random()-.5)*3],j*3);
@@ -896,31 +954,63 @@ function buildForeman(){
  [-.3,.3].forEach(x=>box(.34,.22,.55,MATS.ink,x,.11,.08,foreman3d));
  scene.add(foreman3d);
 }
-function makeWorker(shirt){const w=new THREE.Group();
- const legs=box(.52,.85,.36,mat({color:0x3c4a63,roughness:.9}),0,.45,0,w);
- const torso=box(.66,.85,.44,mat({color:shirt,roughness:.85}),0,1.3,0,w);
- box(.68,.16,.46,mat({color:0xf2d13d,roughness:.7}),0,1.42,0,w); // hi-vis stripe
- const head=new THREE.Mesh(new THREE.SphereGeometry(.34,16,14),mat({color:0xc98d64,roughness:.75}));
- head.position.y=2.05;head.castShadow=true;w.add(head);
- const hat=new THREE.Mesh(new THREE.SphereGeometry(.42,16,10,0,6.28,0,1.3),mat({color:0xf2b33d,roughness:.5}));
- hat.position.y=2.22;w.add(hat);
- const brim=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.07,18),mat({color:0xf2b33d,roughness:.5}));
- brim.position.y=2.26;w.add(brim);
+function makeWorker(shirt,skinTone){const w=new THREE.Group();
+ const skin=mat({color:skinTone,roughness:.72}),denim=mat({color:0x36455e,roughness:.95}),
+  vest=mat({color:0xe8762c,roughness:.8}),stripe=mat({color:0xf4e9c8,roughness:.5,emissive:0x554411,emissiveIntensity:.35});
+ // boots + separate legs
+ [-.17,.17].forEach(x=>{box(.24,.16,.46,MATS.ink,x,.08,.06,w);
+  const leg=box(.27,.82,.3,denim,x,.57,0,w);leg.name=x<0?"legL":"legR"});
+ box(.58,.2,.38,denim,0,1.04,0,w);
+ // torso: shirt + hi-vis vest panels + reflective stripes
+ box(.64,.78,.42,mat({color:shirt,roughness:.88}),0,1.5,0,w);
+ box(.68,.62,.46,vest,0,1.46,0,w);
+ box(.7,.1,.48,stripe,0,1.34,0,w);box(.7,.1,.48,stripe,0,1.66,0,w);
+ box(.2,.62,.48,mat({color:shirt,roughness:.88}),0,1.46,0,w);
+ // neck + head with face
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,.22,10),skin);neck.position.y=1.98;w.add(neck);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.31,20,16),skin);
+ head.position.y=2.3;head.scale.y=1.12;head.castShadow=true;w.add(head);
+ [-.11,.11].forEach(x=>{const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),MATS.ink);
+  eye.position.set(x,2.34,.29);w.add(eye)});
+ const nose=new THREE.Mesh(new THREE.SphereGeometry(.05,8,8),skin);nose.position.set(0,2.25,.31);w.add(nose);
+ const beard=box(.34,.18,.1,mat({color:0x2e2119,roughness:1}),0,2.08,.24,w);
+ // hard hat with ridge + brim
+ const hat=new THREE.Mesh(new THREE.SphereGeometry(.4,20,12,0,6.28,0,1.25),mat({color:0xe09a1f,roughness:.5}));
+ hat.position.y=2.52;hat.castShadow=true;w.add(hat);
+ box(.14,.1,.62,mat({color:0xd99a26,roughness:.5}),0,2.82,0,w);
+ const brim=new THREE.Mesh(new THREE.CylinderGeometry(.47,.47,.06,22),mat({color:0xe09a1f,roughness:.5}));
+ brim.position.y=2.54;w.add(brim);
  return w}
+function workerArm(w,side,shirt,skinTone){const arm=new THREE.Group();
+ arm.position.set(side*.42,1.8,0);w.add(arm);
+ const upper=box(.2,.52,.2,mat({color:shirt,roughness:.88}),0,-.24,0,arm);
+ const fore=new THREE.Group();fore.position.y=-.5;arm.add(fore);
+ box(.17,.48,.17,mat({color:skinTone,roughness:.72}),0,-.22,0,fore);
+ const hand=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),mat({color:skinTone,roughness:.72}));
+ hand.position.y=-.5;fore.add(hand);
+ arm.userData.fore=fore;return arm}
 function buildWorkers(){
  workersGroup=new THREE.Group();scene.add(workersGroup);
- const carry=makeWorker(0xC8644A);carry.name="workerCarry";carry.position.set(-6,0,6.4);
- [-.45,.45].forEach(x=>{const arm=box(.18,.75,.18,mat({color:0xc98d64,roughness:.8}),x,1.25,.42,carry);arm.rotation.x=-1.25});
- for(let r=0;r<3;r++)box(.85,.26,.5,MATS.brickPlain,0,1.28+r*.28,.72,carry);
+ const carry=makeWorker(0x7a4a3a,0xa96b42);carry.name="workerCarry";carry.position.set(-6,0,6.6);
+ const caL=workerArm(carry,-1,0x7a4a3a,0xa96b42),caR=workerArm(carry,1,0x7a4a3a,0xa96b42);
+ caL.rotation.x=-1.15;caR.rotation.x=-1.15;caL.userData.fore.rotation.x=-.5;caR.userData.fore.rotation.x=-.5;
+ const hod=box(1.05,.12,.72,MATS.wood,0,1.62,.72,carry);
+ for(let r=0;r<3;r++)for(let i=0;i<2;i++)box(.48,.24,.34,MATS.brickPlain,-.26+i*.52,1.82+r*.26,.72,carry);
  workersGroup.add(carry);
- const ham=makeWorker(0x4a7d9b);ham.name="workerHammer";ham.position.set(5.9,0,5.2);ham.rotation.y=-2.2;
- const armL=box(.18,.8,.18,mat({color:0xc98d64,roughness:.8}),-.45,1.2,.1,ham);armL.rotation.x=-.5;
- const armR=new THREE.Group();armR.name="hammerArm";armR.position.set(.45,1.62,0);ham.add(armR);
- box(.18,.8,.18,mat({color:0xc98d64,roughness:.8}),0,-.38,0,armR);
- box(.09,.72,.09,MATS.darkWood,0,-.95,.12,armR);box(.34,.16,.16,MATS.ink,0,-1.28,.12,armR);
+ const ham=makeWorker(0x3f6d8e,0xc98d64);ham.name="workerHammer";ham.position.set(6.1,0,5.4);ham.rotation.y=-2.15;
+ const haL=workerArm(ham,-1,0x3f6d8e,0xc98d64);haL.rotation.x=-.65;haL.userData.fore.rotation.x=-.7;
+ const haR=workerArm(ham,1,0x3f6d8e,0xc98d64);haR.name="hammerArm";
+ const hammer=new THREE.Group();hammer.position.set(0,-.52,.05);haR.userData.fore.add(hammer);
+ box(.08,.78,.08,MATS.darkWood,0,-.3,0,hammer);box(.36,.17,.17,MATS.ink,0,-.68,0,hammer);
  workersGroup.add(ham);
+ // third worker mixing mortar by the wheelbarrow
+ const mix=makeWorker(0x5d7a52,0x8a5636);mix.name="workerMix";mix.position.set(7.3,0,3.4);mix.rotation.y=2.6;
+ const maL=workerArm(mix,-1,0x5d7a52,0x8a5636),maR=workerArm(mix,1,0x5d7a52,0x8a5636);
+ maL.name="mixArmL";maR.name="mixArmR";maL.rotation.x=-.9;maR.rotation.x=-.9;
+ const shovel=new THREE.Group();shovel.position.set(0,-.52,.1);maR.userData.fore.add(shovel);
+ box(.07,1.5,.07,MATS.darkWood,0,-.7,0,shovel);box(.34,.44,.05,MATS.ink,0,-1.55,0,shovel);
+ workersGroup.add(mix);
 }
-
 function buildCloudsBirds(){
  const cm=mat({color:0xffffff,roughness:1,transparent:true,opacity:.88,flatShading:true});
  for(let i=0;i<11;i++){const cl=new THREE.Group();
@@ -934,23 +1024,24 @@ function buildCloudsBirds(){
   scene.add(b);birds.push(b)}
  for(let i=0;i<9;i++){const bf=new THREE.Group();
   const wm=mat({color:[0xf2a65a,0xe88bb0,0x9ec7e8][i%3],roughness:.7,side:THREE.DoubleSide,emissive:0x442200,emissiveIntensity:.3});
-  const w1=new THREE.Mesh(new THREE.CircleGeometry(.24,10),wm);w1.position.x=-.2;bf.add(w1);
-  const w2=w1.clone();w2.position.x=.2;bf.add(w2);
+  const w1=new THREE.Mesh(new THREE.CircleGeometry(.15,10),wm);w1.position.x=-.13;bf.add(w1);
+  const w2=w1.clone();w2.position.x=.13;bf.add(w2);
   bf.userData={w1,w2,a:Math.random()*6.28,r:6+Math.random()*7,h:1+Math.random()*2.4,sp:.25+Math.random()*.3};
   scene.add(bf);butterflies.push(bf)}
 }
 const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=new THREE.Vector3(),_s=new THREE.Vector3();
 function applyProgress(p){
- // parts
+ // Pure function of display progress: reload/interrupt always lands correct.
  for(const o of parts){const at=o.userData.at,until=o.userData.until;
   let t=clamp((p-at)/.035,0,1);
-  if(until!==undefined&&p>until)t=clamp(1-(p-until)/.06,0,1);
-  if(o.name==="survey"&&p>=.15)t=clamp(1-(p-.15)/.05,0,1);
-  if((o.name==="scaffold"||o.name==="crane")&&p>=.72)t=clamp(1-(p-.72)/.06,0,1);
+  if(until!==undefined)t*=clamp(1-(p-until)/.05,0,1);
+  if(o.name==="survey")t*=clamp(1-(p-.13)/.04,0,1);
+  if(o.name==="trench")t*=clamp(1-(p-.22)/.05,0,1);
+  if(o.name==="scaffold"||o.name==="crane")t=(p>=.40&&p<.75)?clamp(Math.min((p-.395)/.02,(.75-p)/.03),0,1):0;
+  if(o.name==="props")t*=clamp(1-(p-.85)/.05,0,1);
   o.visible=t>0.01&&!o.userData.styleOff;
-  const drop=(1-spring(t))*(o.userData.drop||1.2);
-  o.position.y=(o.userData.baseY||0)+drop;
-  const sc=.6+.4*spring(t);if(o.name!=="survey")o.scale.set(sc,sc,sc)}
+  o.position.y=(o.userData.baseY||0)+(1-spring(t))*(o.userData.drop||1.2);
+  o.scale.set(1,1,1)}
  // bricks piece by piece
  if(brickMesh){let thuds=0;
   for(let i=0;i<brickData.length;i++){const b=brickData[i];
@@ -965,6 +1056,8 @@ function applyProgress(p){
    _v.set(b.x,b.y+(1-e)*2.2,b.z);const sc=t<=0?0.0001:1;_s.set(sc,sc,sc);
    _m4.compose(_v,_q,_s);tileMesh.setMatrixAt(i,_m4)}
   tileMesh.instanceMatrix.needsUpdate=true}
+ const warm=houseGroup.getObjectByName("warmLight");
+ if(warm)warm.intensity=p>=.9?.95:0;
  const slab=houseGroup.getObjectByName("slab");
  if(slab)slab.material.roughness=lerp(.22,.95,clamp((p-.15)/.12,0,1)); // wet to dry
 }
@@ -1001,25 +1094,31 @@ function loop(now){requestAnimationFrame(loop);
  if(Math.abs(targetP-displayP)<.0004)displayP=targetP;
  if(displayP!==prev||clockT<.2)applyProgress(displayP);
  // camera
- if(cinematic>0){cinematic-=dt;camTheta+=dt*.55;camDist+=(21.5-camDist)*dt*1.2;camPhi+=(.95-camPhi)*dt}
+ if(cinematic>0){cinematic-=dt;camTheta+=dt*.55;camDist+=(24-camDist)*dt*1.2;camPhi+=(1.22-camPhi)*dt}
  else if(autoOrbit&&!db.settings.reducedMotion)camTheta+=dt*.04;
- const cx=Math.sin(camTheta)*Math.sin(camPhi)*camDist,cy=Math.cos(camPhi)*camDist+2.2,cz=Math.cos(camTheta)*Math.sin(camPhi)*camDist;
+ const cx=Math.sin(camTheta)*Math.sin(camPhi)*camDist,cy=Math.cos(camPhi)*camDist+camTarget.y,cz=Math.cos(camTheta)*Math.sin(camPhi)*camDist;
  camera.position.lerp(_v.set(cx,cy,cz),Math.min(1,dt*3.2));
- camera.lookAt(camTarget);
+ camera.lookAt(camTarget.x,camTarget.y+1.15,camTarget.z); // dock offset: house sits above bottom dock
  // life
- if(craneArm)craneArm.rotation.y=Math.sin(clockT*.22)*.85;
- if(foreman3d){foreman3d.position.y=Math.abs(Math.sin(clockT*2.1))*.09;
-  const arm=foreman3d.getObjectByName("armR");if(arm)arm.rotation.z=-2.4+Math.sin(clockT*5)*.45;
-  foreman3d.rotation.y=-.5+Math.sin(clockT*.6)*.22}
+ if(craneArm){craneArm.rotation.y=Math.sin(clockT*.22)*.6;
+  const lift=(Math.sin(clockT*.55)+1)/2,load=craneArm.getObjectByName("craneLoad"),cab=craneArm.getObjectByName("craneCable");
+  if(load)load.position.y=-11.9+lift*5.2;if(cab){cab.scale.y=.18+lift*.82;cab.position.y=-lift*2.6}}
+
  smokePuffs.forEach((pf,i)=>{const ph=((clockT*.14+i/6)%1);pf.position.y=11.35+ph*4.2;
   pf.position.x=Math.sin(clockT*.7+i)*.35*ph+ph*1.1;pf.material.opacity=.34*(1-ph);
   const sc=.8+ph*2.2;pf.scale.set(sc,sc,1)});
- if(workersGroup){workersGroup.visible=displayP<.985;
-  const w1=workersGroup.getObjectByName("workerCarry"),w2=workersGroup.getObjectByName("workerHammer");
-  if(w1){const t=(Math.sin(clockT*.32)+1)/2;w1.position.x=lerp(-7.2,5.6,t);w1.position.z=6.4+Math.sin(t*9)*.25;
-   w1.rotation.y=Math.cos(clockT*.32)>0?Math.PI/2:-Math.PI/2;w1.position.y=Math.abs(Math.sin(clockT*6))*.07}
-  if(w2){const arm=w2.getObjectByName("hammerArm");if(arm)arm.rotation.x=-1.6+Math.sin(clockT*7)*.75;
-   w2.position.y=Math.abs(Math.sin(clockT*7))*.03}}
+ if(workersGroup){workersGroup.visible=displayP>=.05&&displayP<.88;
+  const w1=workersGroup.getObjectByName("workerCarry"),w2=workersGroup.getObjectByName("workerHammer"),w3=workersGroup.getObjectByName("workerMix");
+  if(w1){const t=(Math.sin(clockT*.3)+1)/2;w1.position.x=lerp(-7.4,4.9,t);w1.position.z=6.6;
+   w1.rotation.y=Math.cos(clockT*.3)>0?Math.PI/2:-Math.PI/2;
+   const step=Math.sin(clockT*6.4);w1.position.y=Math.abs(step)*.05;
+   const lL=w1.getObjectByName("legL"),lR=w1.getObjectByName("legR");
+   if(lL)lL.rotation.x=step*.5;if(lR)lR.rotation.x=-step*.5}
+  if(w2){const arm=w2.getObjectByName("hammerArm");
+   if(arm){arm.rotation.x=-1.5+Math.sin(clockT*6.2)*.8;arm.userData.fore.rotation.x=-.4+Math.sin(clockT*6.2)*.5}}
+  if(w3){const aL=w3.getObjectByName("mixArmL"),aR=w3.getObjectByName("mixArmR");
+   const sw=Math.sin(clockT*2.6);if(aL)aL.rotation.x=-.9+sw*.35;if(aR)aR.rotation.x=-.9+sw*.35;
+   w3.rotation.y=2.6+sw*.18}}
  const key=keysGroup?keysGroup.getObjectByName("goldKey"):null;
  if(key){key.rotation.y=clockT*1.4;key.position.y=2.5+Math.sin(clockT*2)*.12}
  if(pondMat)pondMat.uniforms.t.value=clockT;
@@ -1046,35 +1145,31 @@ function loop(now){requestAnimationFrame(loop);
    if(i%5===0){sfx.thud();burstDust(c.to.x,1,c.to.z)}continue}
   const t=c.t,pos=_v.copy(c.from).lerp(c.to,t);pos.y+=Math.sin(t*Math.PI)*7;
   c.m.position.copy(pos);c.m.rotation.y+=dt*9;c.m.rotation.x+=dt*6}
- // hologram
- const holo=previewing?1:0;
- holoRing.material.opacity+=(holo*.9-holoRing.material.opacity)*dt*4;
- holoRing.rotation.z=clockT*.25;holoRing.position.y=.4+Math.sin(clockT*1.6)*.15;
- const dome=scene.getObjectByName("holoDome");
- if(dome)dome.material.opacity+=(holo*.07-dome.material.opacity)*dt*4;
+
  renderer.render(scene,camera);
 }
 
 /* ---------- UI ---------- */
-let ob={step:0,name:"",city:"",currency:"PKR",price:"",saved:"",monthly:"",rise:5,style:"courtyard"};
+let ob={step:0,name:"",city:"",currency:"PKR",currencyTouched:false,price:"",saved:"",monthly:"",rise:5,style:"courtyard"};
 let depType="deposit",depRequestId=null,activeTab="ledger",photoMode=false,prevSky=null;
 function show(id,on){$(id).classList.toggle("hidden",!on)}
 function enterHome(){show("landing",false);show("onboard",false);show("hud",true);
- autoOrbit=false;camDist=innerWidth<760?31:24.5;camPhi=1.22;camTheta=.5;refreshAll(true)}
+ autoOrbit=false;camDist=innerWidth<760?34:27;camPhi=1.31;camTheta=.5;refreshAll(true)}
 function refreshAll(snap){const g=goal();if(!g)return;const d=dashboard(g);
  if(style!==g.style&&scene)rebuildStyle(g.style);
- realRatio=d.ratio;if(!previewing)targetP=Math.min(d.ratio,3.6);
+ realRatio=d.ratio;if(!previewing)targetP=getDisplayProgress(g,0).ratio;
  if(snap){displayP=targetP;if(scene)applyProgress(displayP)}
  $("dreamName").textContent=g.name;
- $("dreamSub").textContent=g.city+" · "+g.style[0].toUpperCase()+g.style.slice(1)+(g.demo?" · demo":"")+" · 🔥 "+streak(g)+" day streak";
+ $("dreamSub").textContent=g.city+" · "+g.style[0].toUpperCase()+g.style.slice(1)+(g.demo?" · demo":"")+" · "+streak(g)+" day streak";
  $("stageName").textContent=d.stage.n+" — "+d.stage.m;
  animateNum($("savedAmt"),d.saved,g);$("remainAmt").textContent=money(d.remaining,g);
- $("etaAmt").textContent=d.months===null?"Not reachable at this pace":d.months===0?"Keys in hand 🔑":fmtDate(d.eta)+" ("+d.months+" mo)";
+ $("etaAmt").textContent=d.funded?"Funded on "+new Date(d.fundedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):d.months===null?"Not reachable at this pace":fmtDate(d.eta)+" ("+d.months+" mo)";
  const pct=Math.round(d.progress*100);$("pct").textContent=pct+"%";
  $("ring").style.strokeDashoffset=251.3*(1-d.progress);
- const tm=$("tmSlider");tm.max=d.months===null?240:Math.max(12,d.months);
+ const tm=$("tmSlider");tm.max=d.months===null?240:Math.max(1,d.months);
+ $("timeMachine").classList.toggle("hiddenTM",d.funded);
  $("tmStart").textContent="Today · "+fmtDate(new Date());
- $("tmEnd").textContent=d.months===null?"🔑 Not reachable at this pace":d.months===0?"🔑 Keys in hand":"🔑 Keys · "+fmtDate(d.eta);
+ $("tmEnd").textContent=d.months===null?"Not reachable at this pace":"Keys · "+fmtDate(d.eta);
  if(!previewing){tm.value=0;$("tmLabel").textContent="Today";$("tmDate").textContent=fmtDate(new Date())}
  renderDrawer();applySettingsUI();
  if($("fallback2d")&&!$("fallback2d").classList.contains("hidden"))$("fbPct").textContent=pct+"%"}
@@ -1089,7 +1184,7 @@ const OB_TITLES=["Name the dream","What will it cost?","Where are you starting?"
 function renderOb(){$("obTitle").textContent=OB_TITLES[ob.step];
  document.querySelectorAll("#onboard .dots i").forEach((d,i)=>d.classList.toggle("on",i<=ob.step));
  $("obBack").textContent=ob.step===0?"Cancel":"Back";
- $("obNext").textContent=ob.step===3?"Lay the first brick 🏗️":"Continue";
+ $("obNext").textContent=ob.step===3?"Lay the first brick":"Continue";
  const curOpts=Object.keys(CUR).map(c=>`<option ${c===ob.currency?"selected":""}>${c}</option>`).join("");
  const steps=[
   `<label>Dream name</label><input id="obName" placeholder="e.g. Courtyard Home" value="${ob.name}">
@@ -1103,15 +1198,16 @@ function renderOb(){$("obTitle").textContent=OB_TITLES[ob.step];
    <label>Monthly saving (${ob.currency})</label><input id="obMonthly" type="number" min="0" inputmode="decimal" placeholder="e.g. 85000" value="${ob.monthly}">
    <p class="muted">Even a small monthly amount breaks ground. You can change it any time in Settings.</p>`,
   `<label>House style</label><div class="styleGrid">
-   ${[["courtyard","🏛️","Courtyard"],["cottage","🏡","Cottage"],["modern","🏙️","Modern"]].map(s=>
+   ${[["courtyard","◈","Courtyard"],["cottage","⌂","Cottage"],["modern","▦","Modern"]].map(s=>
     `<button class="styleCard ${ob.style===s[0]?"sel":""}" data-style="${s[0]}"><span class="glyph">${s[1]}</span>${s[2]}</button>`).join("")}
    </div><p class="muted">Watch the plot — the house behind this card is already yours.</p>`];
  $("obStep").innerHTML=steps[ob.step];
  document.querySelectorAll(".styleCard").forEach(b=>b.onclick=()=>{ob.style=b.dataset.style;sfx.tick();
   if(scene)rebuildStyle(ob.style);targetP=1;renderOb()});
- const cur=$("obCur");if(cur)cur.onchange=()=>{ob.currency=cur.value;renderOb()}}
+ const cur=$("obCur");if(cur)cur.onchange=()=>{ob.currency=cur.value;ob.currencyTouched=true;renderOb()}}
 function obCollect(){const v=id=>{const e=$(id);return e?e.value:""};
- if(ob.step===0){ob.name=v("obName").trim();ob.city=v("obCity").trim()}
+ if(ob.step===0){ob.name=v("obName").trim();ob.city=v("obCity").trim();
+  if(!ob.currencyTouched&&/lahore|karachi|islamabad|rawalpindi|faisalabad|multan|peshawar|quetta|hyderabad|sialkot|gujranwala/i.test(ob.city))ob.currency="PKR"}
  if(ob.step===1){ob.price=v("obPrice");ob.rise=parseFloat(v("obRise"))||0}
  if(ob.step===2){ob.saved=v("obSaved");ob.monthly=v("obMonthly")}}
 function obNextFn(){sfx.tick();obCollect();
@@ -1123,41 +1219,41 @@ function obNextFn(){sfx.tick();obCollect();
   startingSavings:Math.round((parseFloat(ob.saved)||0)*100),
   monthlyPlan:Math.round((parseFloat(ob.monthly)||0)*100),
   priceRisePct:ob.rise,style:ob.style,demo:false});
- toast("🏗️ Ground is yours, "+g.name);sfx.chord();burstDust(0,1,0);enterHome()}
+ toast("Ground is yours, "+g.name);sfx.chord();burstDust(0,1,0);enterHome()}
 /* drawer */
 function renderDrawer(){const g=goal();if(!g)return;const d=dashboard(g);const body=$("drawerBody");
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===activeTab));
  if(activeTab==="ledger"){const es=entriesOf(g.id);
-  body.innerHTML=`<div class="card2"><h3>🔥 ${streak(g)}-day streak</h3><p class="muted" style="margin:0">Starting savings ${money(g.startingSavings,g)} · monthly plan ${money(g.monthlyPlan,g)}</p></div>`+
+  body.innerHTML=`<div class="card2"><h3>${streak(g)}-day streak</h3><p class="muted" style="margin:0">Starting savings ${money(g.startingSavings,g)} · monthly plan ${money(g.monthlyPlan,g)}</p></div>`+
   (es.length?es.map(e=>`<div class="entry"><div><div style="font-weight:700">${e.note||(e.type==="deposit"?"Deposit":"Withdrawal")}</div>
    <div class="muted" style="font-size:.82rem">${new Date(e.date).toLocaleDateString()}</div></div>
    <div class="row" style="gap:2px"><span class="amt num ${e.type==="deposit"?"pos":"neg"}">${e.type==="deposit"?"+":"−"}${money(e.amount,g)}</span>
    <button class="del" data-del="${e.id}" title="Delete entry">✕</button></div></div>`).join("")
-  :`<div class="card2" style="text-align:center;padding:28px"><div style="font-size:2.2rem">🌱</div><h3>Your first deposit breaks ground.</h3><p class="muted">Add one and watch the trench appear.</p></div>`);
+  :`<div class="card2" style="text-align:center;padding:28px"><div style="font-size:2.2rem"></div><h3>Your first deposit breaks ground.</h3><p class="muted">Add one and watch the trench appear.</p></div>`);
   body.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{deleteEntry(b.dataset.del);sfx.tick();refreshAll();toast("Entry removed — the house adjusted gently")})}
  if(activeTab==="whatif"){const base=d.months;
   const scen=(label,desc,months,apply)=>{const delta=(base===null||months===null)?null:base-months;
    return `<div class="card2"><h3>${label}</h3><p class="muted" style="margin:4px 0">${desc}</p>
-   <div class="num" style="font-weight:800">${months===null?"Not reachable":months===0?"Keys now 🔑":fmtDate(new Date(new Date().getFullYear(),new Date().getMonth()+months,1))+" · "+months+" months"}
+   <div class="num" style="font-weight:800">${months===null?"Not reachable":months===0?"Keys now":fmtDate(new Date(new Date().getFullYear(),new Date().getMonth()+months,1))+" · "+months+" months"}
    ${delta===null?"":delta>0?` <span class="pos">(${delta} mo earlier)</span>`:delta<0?` <span class="neg">(${Math.abs(delta)} mo later)</span>`:""}</div>
    ${apply?`<button class="small" style="margin-top:10px" data-apply="${apply}">Apply this plan</button>`:""}</div>`};
   const extra=Math.round(g.monthlyPlan*.25)||10000*100;
   body.innerHTML=`<p class="muted">Forecast includes the ${g.priceRisePct}% yearly price rise. Numbers come from code, never a guess.</p>`+
-   scen("➕ Save 25% more monthly","+"+money(extra,g)+" every month",forecast(d.saved,d.target,g.monthlyPlan+extra,g.priceRisePct),"extra")+
-   scen("🎉 One-off splurge","Spend "+money(Math.round(d.target*.02),g)+" once, today",forecast(Math.max(0,d.saved-Math.round(d.target*.02)),d.target,g.monthlyPlan,g.priceRisePct),null)+
-   scen("📈 Prices rise faster","Yearly rise "+(g.priceRisePct+3)+"% instead of "+g.priceRisePct+"%",forecast(d.saved,d.target,g.monthlyPlan,g.priceRisePct+3),null)+
-   scen("🐢 Prices rise slower","Yearly rise "+Math.max(0,g.priceRisePct-3)+"%",forecast(d.saved,d.target,g.monthlyPlan,Math.max(0,g.priceRisePct-3)),null)+
-   `<div class="card2"><h3>🎯 Monthly needed for a date</h3><label>Keys by</label><input type="month" id="wiDate">
+   scen("Save 25% more monthly","+"+money(extra,g)+" every month",forecast(d.saved,d.target,g.monthlyPlan+extra,g.priceRisePct),"extra")+
+   scen("One-off splurge","Spend "+money(Math.round(d.target*.02),g)+" once, today",forecast(Math.max(0,d.saved-Math.round(d.target*.02)),d.target,g.monthlyPlan,g.priceRisePct),null)+
+   scen("Prices rise faster","Yearly rise "+(g.priceRisePct+3)+"% instead of "+g.priceRisePct+"%",forecast(d.saved,d.target,g.monthlyPlan,g.priceRisePct+3),null)+
+   scen("Prices rise slower","Yearly rise "+Math.max(0,g.priceRisePct-3)+"%",forecast(d.saved,d.target,g.monthlyPlan,Math.max(0,g.priceRisePct-3)),null)+
+   `<div class="card2"><h3>Monthly needed for a date</h3><label>Keys by</label><input type="month" id="wiDate">
     <div id="wiOut" class="num" style="font-weight:800;margin-top:10px"></div></div>`;
-  const apply=body.querySelector("[data-apply]");if(apply)apply.onclick=()=>{g.monthlyPlan+=extra;saveDB();sfx.chord();refreshAll();toast("Plan updated — Time Machine moved closer ⏳")};
+  const apply=body.querySelector("[data-apply]");if(apply)apply.onclick=()=>{g.monthlyPlan+=extra;saveDB();sfx.chord();refreshAll();toast("Plan updated — Time Machine moved closer ")};
   const wi=$("wiDate");wi.onchange=()=>{if(!wi.value)return;const[y,m]=wi.value.split("-").map(Number);
    const months=Math.max(1,(y-new Date().getFullYear())*12+(m-1-new Date().getMonth()));
    $("wiOut").textContent=money(monthlyNeeded(d.saved,d.target,g.priceRisePct,months),g)+" / month for "+months+" months"}}
  if(activeTab==="foreman"){body.innerHTML=`<div class="card2"><div class="foremanHead">
    <div class="foremanImg" style="background-image:url(${asset("assets/img/foreman.jpg")})"></div>
-   <div><h3>🤖 The Foreman</h3><div class="muted" style="font-size:.85rem">One concrete action, every week. Week ${weekKey()}</div></div></div>
+   <div><h3>The Foreman</h3><div class="muted" style="font-size:.85rem">One concrete action, every week. Week ${weekKey()}</div></div></div>
    <p style="line-height:1.6;font-size:1.02rem" id="foremanText">${weeklyForeman(g)}</p>
-   <button class="small ghost" id="foremanRefresh">↻ New wording</button>
+   <button class="small ghost" id="foremanRefresh">New wording</button>
    <p class="muted" style="font-size:.8rem">Sees only totals, progress, forecast and deposit dates — never names or notes. No investment advice, ever.</p></div>`;
   $("foremanRefresh").onclick=()=>{sfx.tick();$("foremanText").textContent=weeklyForeman(g,true)}}
  if(activeTab==="miles"){const unlocked=new Set(db.milestones.filter(m=>m.goalId===g.id).map(m=>m.stageIndex));
@@ -1165,7 +1261,7 @@ function renderDrawer(){const g=goal();if(!g)return;const d=dashboard(g);const b
    return `<div class="mile ${done?"done":""}"><div class="dot">${done?"✓":i+1}</div>
    <div style="flex:1"><b>${s.n}</b> <span class="muted">· ${s.m}</span></div>
    <span class="num muted">${Math.round(s.p*100)}%</span></div>`}).join("")+
-  `<div class="card2" style="margin-top:14px"><h3>🏆 Beyond the keys</h3><p class="muted" style="margin:0">Keep saving past 100% and the home grows an extension wing, a guest house, then a full estate with fountain and gates.</p></div>`}}
+  `<div class="card2" style="margin-top:14px"><h3>Beyond the keys</h3><p class="muted" style="margin:0">Keep saving past 100% and the home grows an extension wing, a guest house, then a full estate with fountain and gates.</p></div>`}}
 /* deposit */
 function openDeposit(){const g=goal();if(!g)return;depType="deposit";depRequestId=uid();
  $("depCur").textContent=g.currency;$("depDate").value=new Date().toISOString().slice(0,10);
@@ -1190,11 +1286,14 @@ function saveDeposit(){const g=goal(),amt=parseFloat($("depAmount").value);
  show("depositModal",false);const after=dashboard(g);
  if(depType==="deposit"){sfx.coins();coinArc();burstDust(0,1,4);
   setTimeout(()=>sfx.thud(),650);setTimeout(()=>sfx.rattle(),950);
-  toast("🧱 "+money(Math.round(amt*100),g)+" laid into "+g.name)}
- else{sfx.withdraw();toast("Withdrawn gently. The plot remembers every brick you've laid. 🌱")}
+  toast(""+money(Math.round(amt*100),g)+" laid into "+g.name)}
+ else{sfx.withdraw();toast("Withdrawn gently. The plot remembers every brick you've laid. ")}
  refreshAll();
  if(after.stageIdx>before.stageIdx)milestoneCinematic(after.stage,after.stageIdx,g);
- if(after.progress>=1&&before.progress<1)setTimeout(()=>{burstConfetti();sfx.chord()},700)}
+ if(after.funded&&g.celebratedFundedAt!==g.fundedAt){g.celebratedFundedAt=g.fundedAt;saveDB();
+  setTimeout(()=>{burstConfetti();burstPetals();sfx.chord();
+   if(!db.settings.reducedMotion)cinematic=5;
+   toast("Funded — the lanterns are on. Keys in hand.")},700)}}
 function milestoneCinematic(stage,idx,g){
  if(!db.milestones.some(m=>m.goalId===g.id&&m.stageIndex===idx)){
   db.milestones.push({goalId:g.id,stageIndex:idx,unlockedAt:new Date().toISOString()});saveDB()}
@@ -1225,6 +1324,7 @@ function renderSettings(){const g=goal(),s=db.settings;
  ${vol("master","Master")}${vol("music","Music")}${vol("effects","Effects")}${vol("ambience","Ambience")}${sw("muted","Mute all")}
  <h3 class="serif" style="margin:18px 0 4px">Money</h3>
  ${g?`<div class="setRow"><span>Currency</span><select id="setCur">${Object.keys(CUR).map(c=>`<option ${g.currency===c?"selected":""}>${c}</option>`).join("")}</select></div>
+ <div class="setRow"><span>House price (${g.currency})</span><input type="number" id="setPrice" value="${g.targetPrice/100}" style="width:150px"></div>
  <div class="setRow"><span>Monthly plan (${g.currency})</span><input type="number" id="setMonthly" value="${g.monthlyPlan/100}" style="width:150px"></div>
  <div class="setRow"><span>Yearly price rise %</span><input type="number" id="setRise" step="0.5" value="${g.priceRisePct}" style="width:150px"></div>
  <div class="setRow"><span>House style</span><select id="setStyle">${["courtyard","cottage","modern"].map(x=>`<option ${g.style===x?"selected":""}>${x}</option>`).join("")}</select></div>`:""}
@@ -1232,19 +1332,20 @@ function renderSettings(){const g=goal(),s=db.settings;
  <h3 class="serif" style="margin:18px 0 4px">Accessibility</h3>
  ${sw("reducedMotion","Reduced motion")}${sw("largerText","Larger text")}${sw("highContrast","High contrast")}
  <h3 class="serif" style="margin:18px 0 8px">Data</h3>
- <div class="row"><button class="small ghost" id="csvBtn">⬇ Export CSV</button>
- <button class="small ghost" id="resetDemoBtn">↻ Reset demo</button>
+ <div class="row"><button class="small ghost" id="csvBtn">Export CSV</button>
+ <button class="small ghost" id="resetDemoBtn">Reset demo</button>
  <button class="small ghost" id="deleteGoalBtn" style="color:#E79B84">Delete my goal</button></div>
  <p class="muted" style="font-size:.82rem">Data lives in this browser (localStorage tables: goals, entries, milestones, settings, advice). Money is stored in whole minor units.</p>`;
  document.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{s[b.dataset.sw]=!s[b.dataset.sw];saveDB();sfx.tick();renderSettings();applySettingsUI();refreshAll()});
  document.querySelectorAll("[data-sel]").forEach(el=>el.onchange=()=>{s[el.dataset.sel]=el.value;saveDB();applySettingsUI()});
  document.querySelectorAll("[data-vol]").forEach(el=>el.oninput=()=>{s[el.dataset.vol]=el.value/100;saveDB();applyVolumes()});
  if(g){$("setCur").onchange=e=>{g.currency=e.target.value;saveDB();renderSettings();refreshAll()};
+  $("setPrice").onchange=e=>{const v=Math.round((parseFloat(e.target.value)||0)*100);if(v>0){g.targetPrice=v;syncFunding(g);saveDB();renderSettings();refreshAll();toast("House price updated")}};
   $("setMonthly").onchange=e=>{g.monthlyPlan=Math.round((parseFloat(e.target.value)||0)*100);saveDB();refreshAll();toast("Monthly plan updated")};
   $("setRise").onchange=e=>{g.priceRisePct=parseFloat(e.target.value)||0;saveDB();refreshAll()};
   $("setStyle").onchange=e=>{g.style=e.target.value;saveDB();rebuildStyle(g.style);refreshAll()}}
  $("csvBtn").onclick=exportCSV;
- $("resetDemoBtn").onclick=()=>{resetDemo();show("settingsModal",false);enterHome();toast("Demo reset — back to 38% 🏗️")};
+ $("resetDemoBtn").onclick=()=>{resetDemo();show("settingsModal",false);enterHome();toast("Demo reset — back to 38%")};
  $("deleteGoalBtn").onclick=()=>{const g2=goal();if(!g2)return;
   if(!confirm("Delete "+g2.name+" and its ledger?"))return;
   db.entries=db.entries.filter(e=>e.goalId!==g2.id);db.goals=db.goals.filter(x=>x.id!==g2.id);
@@ -1256,11 +1357,11 @@ function exportCSV(){const g=goal();if(!g)return;
  entriesOf(g.id).slice().reverse().forEach(e=>rows.push([e.date.slice(0,10),e.type,(e.amount/100).toFixed(2),'"'+(e.note||"").replace(/"/g,'""')+'"']));
  const blob=new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="keystone-ledger.csv";a.click();
- setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Ledger exported ⬇")}
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Ledger exported")}
 /* photo mode + postcard */
 function setPhoto(on){photoMode=on;show("photoBar",on);show("hud",!on);
  $("drawer").classList.add("closed");autoOrbit=on;
- if(on){prevSky=currentSky;toast("📷 Drag to orbit, pick a sky, download your postcard")}
+ if(on){prevSky=currentSky;toast("Drag to orbit, pick a sky, download your postcard")}
  else applySky(skyFromSettings())}
 function downloadPostcard(){const g=goal();if(!g||!renderer)return;
  renderer.render(scene,camera);
@@ -1273,20 +1374,18 @@ function downloadPostcard(){const g=goal();if(!g||!renderer)return;
  const d=dashboard(g);x.font="600 30px Inter,sans-serif";x.fillStyle="#C9C2B4";
  x.fillText(Math.round(d.progress*100)+"% built · "+d.stage.n+" · "+g.city,48,758);
  const a=document.createElement("a");a.download="keystone-postcard.png";a.href=c.toDataURL("image/png");a.click();
- sfx.pop();toast("📮 Postcard downloaded — amounts hidden by default")}
+ sfx.pop();toast("Postcard downloaded — amounts hidden by default")}
 /* time machine */
 function onTimeMachine(){const g=goal();if(!g)return;const d=dashboard(g);
+ if(d.funded){previewing=false;previewMonths=0;targetP=getDisplayProgress(g,0).ratio;return}
  const months=parseInt($("tmSlider").value,10);previewMonths=months;previewing=months>0;
- if(!previewing){targetP=Math.min(d.ratio,3.6);$("tmLabel").textContent="Today";$("tmDate").textContent=fmtDate(new Date());
+ const disp=getDisplayProgress(g,months);targetP=disp.ratio;
+ if(!previewing){$("tmLabel").textContent="Today";$("tmDate").textContent=fmtDate(new Date());
   $("stageName").textContent=d.stage.n+" — "+d.stage.m;applySky(skyFromSettings());return}
- const futureSaved=d.saved+g.monthlyPlan*months;
- const futureTarget=d.target*Math.pow(1+g.priceRisePct/100,months/12);
- targetP=Math.min(futureSaved/d.target,3.6);
  const date=new Date(new Date().getFullYear(),new Date().getMonth()+months,1);
- $("tmLabel").textContent="🔮 "+fmtDate(date)+" · "+Math.min(100,Math.round(futureSaved/futureTarget*100))+"% of future price";
- $("tmDate").textContent=money(futureSaved,g)+" saved (preview — real data unchanged)";
- const pst=stageForRatio(futureSaved/d.target);
- $("stageName").textContent="🔮 "+pst.n+" — "+pst.m+" · "+Math.min(100,Math.round(futureSaved/d.target*100))+"% preview";
+ $("tmLabel").textContent=fmtDate(date)+" · "+Math.round(disp.progress*100)+"% of future price";
+ $("tmDate").textContent=money(disp.saved,g)+" saved (preview — real data unchanged)";
+ $("stageName").textContent=disp.stage.n+" — "+disp.stage.m+" · "+Math.min(100,Math.round(disp.ratio*100))+"% preview";
  const skies=["dawn","noon","golden","night"];applySky(skies[months%4])}
 /* init + wiring */
 function init(){
@@ -1299,7 +1398,7 @@ function init(){
  targetP=1;displayP=1;if(scene)applyProgress(1);
  $("startBtn").onclick=()=>{sfx.tick();const gg=goal();
   if(gg&&!gg.demo){enterHome();toast("Welcome back to "+gg.name)}else{show("landing",false);show("onboard",true);ob.step=0;renderOb();targetP=1}};
- $("demoBtn").onclick=()=>{sfx.tick();resetDemo();enterHome();toast("Demo: 38% built — try a deposit, then drag the Time Machine ⏳",4200)};
+ $("demoBtn").onclick=()=>{sfx.tick();resetDemo();enterHome();toast("Demo: 38% built — try a deposit, then drag the Time Machine ",4200)};
  $("obNext").onclick=obNextFn;
  $("obBack").onclick=()=>{sfx.tick();obCollect();if(ob.step===0){show("onboard",false);show("landing",true)}else{ob.step--;renderOb()}};
  $("depositBtn").onclick=()=>{sfx.tick();openDeposit()};
@@ -1311,7 +1410,7 @@ function init(){
  $("tmSlider").addEventListener("input",onTimeMachine);
  $("tmSlider").addEventListener("change",()=>{if(!previewing)applySky(skyFromSettings())});
  $("soundBtn").onclick=()=>{db.settings.muted=!db.settings.muted;saveDB();applyVolumes();
-  toast(db.settings.muted?"🔇 Sound off":"🔊 Sound on")};
+  toast(db.settings.muted?"Sound off":"Sound on")};
  $("settingsBtn").onclick=()=>{sfx.tick();renderSettings();show("settingsModal",true)};
  $("setClose").onclick=()=>show("settingsModal",false);
  $("photoBtn").onclick=()=>{sfx.tick();setPhoto(true)};
@@ -1320,10 +1419,52 @@ function init(){
  $("postcardBtn").onclick=downloadPostcard;
  $("bannerSkip").onclick=()=>{show("stageBanner",false);cinematic=0};
  applySettingsUI();
+ if(new URLSearchParams(location.search).get("debug")==="1"){
+  show("debugBar",true);
+  const ds=$("debugSlider");
+  ds.addEventListener("input",()=>{const p=parseInt(ds.value,10)/100;
+   previewing=false;targetP=p;displayP=p;if(scene)applyProgress(p);
+   const st=stageForRatio(p);$("debugLabel").textContent=ds.value+"% · "+st.n;
+   $("stageName").textContent=st.n+" — "+st.m+" · "+ds.value+"% (debug)"})}
+ if(new URLSearchParams(location.search).get("test")==="1"){
+  window.__keystoneTests=runKeystoneTests();console.log("KEYSTONE TESTS",JSON.stringify(window.__keystoneTests))}
 }
-window.Keystone={forecast,monthlyNeeded,dashboard,addEntry,deleteEntry,createGoal,resetDemo,weeklyForeman,
+function runKeystoneTests(){const out={};let pass=0,total=0;
+ const t=(name,cond)=>{total++;if(cond)pass++;out[name]=!!cond};
+ const keep=JSON.stringify(db);
+ try{
+  // funded $186,500-style goal
+  const g=createGoal({name:"Villa",city:"Lahore",currency:"USD",targetPrice:186500*100,startingSavings:186500*100,monthlyPlan:1000*100,priceRisePct:5,style:"cottage",demo:false});
+  let d=dashboard(g);t("funded_progress_1",d.progress===1&&d.funded===true);
+  t("funded_locked",g.lockedPrice===186500*100&&!!g.fundedAt);
+  t("funded_display_complete",getDisplayProgress(g,0).ratio>=1);
+  const prev=getDisplayProgress(g,240);t("funded_preview_no_rise",prev.saved===d.saved&&prev.progress===1);
+  addEntry(g.id,"deposit",50000*100,new Date().toISOString(),"over",uid());
+  d=dashboard(g);t("overfunding_stays_1",d.progress===1&&d.funded);
+  addEntry(g.id,"withdrawal",60000*100,new Date().toISOString(),"wd",uid());
+  d=dashboard(g);t("withdrawal_clears_funding",!d.funded&&g.fundedAt===null&&d.progress<1);
+  const p2=getDisplayProgress(g,12);
+  t("preview_never_below_saved",p2.saved>=d.saved);
+  t("preview_formula",p2.saved===d.saved+g.monthlyPlan*12);
+  const beforeEntries=db.entries.length;
+  onTimeMachineSafe(g);t("preview_never_writes",db.entries.length===beforeEntries);
+  t("forecast_30",forecast(2500,10000,250,0)===30);
+  t("forecast_funded_0",forecast(10000,10000,250,0)===0);
+  t("forecast_unreachable",forecast(0,10000,0,0)===null);
+  t("monthly_needed",monthlyNeeded(0,12000,0,12)===1000);
+  const dupId=uid();addEntry(g.id,"deposit",100,new Date().toISOString(),"d",dupId);
+  const dup=addEntry(g.id,"deposit",100,new Date().toISOString(),"d",dupId);
+  t("idempotent",dup.duplicate===true);
+ }catch(e){out.error=String(e&&e.message||e)}
+ db=JSON.parse(keep);saveDB();
+ out.pass=pass;out.total=total;return out}
+function onTimeMachineSafe(g){const keepGoal=db.activeGoalId;db.activeGoalId=g.id;
+ const sl=$("tmSlider");if(sl){sl.max=120;sl.value=24;onTimeMachine();sl.value=0;onTimeMachine()}
+ db.activeGoalId=keepGoal}
+window.Keystone={forecast,monthlyNeeded,dashboard,getDisplayProgress,syncFunding,runTests:runKeystoneTests,addEntry,deleteEntry,createGoal,resetDemo,weeklyForeman,
  savedMinor,streak,goal,db:()=>db,setProgress:p=>{targetP=p;displayP=p;if(scene)applyProgress(p);const st=stageForRatio(p);const el=$("stageName");if(el)el.textContent=st.n+" — "+st.m+" · "+Math.min(100,Math.round(p*100))+"%"},
  setSky:s=>applySky(s),enterDemo:()=>{resetDemo();enterHome()},refresh:refreshAll,
+ applyProgress:p=>{displayP=p;targetP=p;if(scene)applyProgress(p)},
  openTab:t=>{activeTab=t;$("drawer").classList.remove("closed");renderDrawer()},
  openSettings:()=>{renderSettings();show("settingsModal",true)},
  deposit:(amt,type)=>{const g=goal();const before=dashboard(g);
