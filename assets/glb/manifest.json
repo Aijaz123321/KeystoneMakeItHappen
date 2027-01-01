@@ -1,0 +1,215 @@
+{
+ "pack": "Keystone Blender asset pack",
+ "version": "1.0",
+ "parts": {
+  "S03_foundation_001": {
+   "stage": 3,
+   "order": 1,
+   "progress": [
+    0.15,
+    0.25
+   ]
+  },
+  "S04_wall_front_001": {
+   "stage": 4,
+   "order": 1,
+   "progress": [
+    0.25,
+    0.4
+   ]
+  },
+  "S04_wall_front_002": {
+   "stage": 4,
+   "order": 2,
+   "progress": [
+    0.25,
+    0.4
+   ]
+  },
+  "S04_wall_front_003": {
+   "stage": 4,
+   "order": 3,
+   "progress": [
+    0.25,
+    0.4
+   ]
+  },
+  "S04_wall_front_004": {
+   "stage": 4,
+   "order": 4,
+   "progress": [
+    0.25,
+    0.4
+   ]
+  },
+  "S04_wall_front_005": {
+   "stage": 4,
+   "order": 5,
+   "progress": [
+    0.25,
+    0.4
+   ]
+  },
+  "S04_wall_front_006": {
+   "stage": 4,
+   "order": 6,
+   "progress": [
+    0.25,
+    0.4
+   ]
+  },
+  "S04_wall_back_001": {
+   "stage": 4,
+   "order": 7,
+   "progress": [
+    0.25,
+    0.55
+   ]
+  },
+  "S04_wall_left_001": {
+   "stage": 4,
+   "order": 7,
+   "progress": [
+    0.25,
+    0.55
+   ]
+  },
+  "S04_wall_right_001": {
+   "stage": 4,
+   "order": 7,
+   "progress": [
+    0.25,
+    0.55
+   ]
+  },
+  "S05_gable_front_001": {
+   "stage": 5,
+   "order": 1,
+   "progress": [
+    0.4,
+    0.55
+   ]
+  },
+  "S05_gable_back_001": {
+   "stage": 5,
+   "order": 1,
+   "progress": [
+    0.4,
+    0.55
+   ]
+  },
+  "S06_roof_left_001": {
+   "stage": 6,
+   "order": 1,
+   "progress": [
+    0.55,
+    0.65
+   ]
+  },
+  "S06_roof_right_001": {
+   "stage": 6,
+   "order": 1,
+   "progress": [
+    0.55,
+    0.65
+   ]
+  },
+  "S08_door_front_001": {
+   "stage": 8,
+   "order": 1,
+   "progress": [
+    0.75,
+    0.85
+   ]
+  },
+  "S08_window_front_001_glass": {
+   "stage": 8,
+   "order": 2,
+   "progress": [
+    0.75,
+    0.85
+   ]
+  },
+  "S07_crane_jib_001": {
+   "stage": 7,
+   "order": 1,
+   "progress": [
+    0.4,
+    0.75
+   ]
+  }
+ },
+ "files": {
+  "cottage": {
+   "glb": "glb/cottage.glb",
+   "blend": "blend/cottage.blend",
+   "bytes": 625444,
+   "polys": 12641,
+   "objects": 146,
+   "draco": true,
+   "render_seconds": 62.5,
+   "render": "renders/cottage.png"
+  },
+  "courtyard": {
+   "glb": "glb/courtyard.glb",
+   "blend": "blend/courtyard.blend",
+   "bytes": 505640,
+   "polys": 6679,
+   "objects": 86,
+   "draco": true,
+   "render_seconds": 70.5,
+   "render": "renders/courtyard.png"
+  },
+  "modern": {
+   "glb": "glb/modern.glb",
+   "blend": "blend/modern.blend",
+   "bytes": 369752,
+   "polys": 3463,
+   "objects": 43,
+   "draco": true,
+   "render_seconds": 66.4,
+   "render": "renders/modern.png"
+  },
+  "construction": {
+   "glb": "glb/construction.glb",
+   "blend": "blend/construction.blend",
+   "bytes": 494252,
+   "polys": 5035,
+   "objects": 110,
+   "draco": true,
+   "render_seconds": 65.8,
+   "render": "renders/construction.png"
+  },
+  "worker": {
+   "glb": "glb/worker.glb",
+   "blend": "blend/worker.blend",
+   "bytes": 422716,
+   "polys": 2389,
+   "objects": 36,
+   "draco": true,
+   "render_seconds": 64.2,
+   "render": "renders/worker.png"
+  },
+  "interior": {
+   "glb": "glb/interior.glb",
+   "blend": "blend/interior.blend",
+   "bytes": 281732,
+   "polys": 7992,
+   "objects": 96,
+   "draco": true,
+   "render_seconds": 64.2,
+   "render": "renders/interior.png"
+  },
+  "landscape": {
+   "glb": "glb/landscape.glb",
+   "blend": "blend/landscape.blend",
+   "bytes": 560872,
+   "polys": 24245,
+   "objects": 83,
+   "draco": true,
+   "render_seconds": 77.8,
+   "render": "renders/landscape.png"
+  }
+ },
+ "total_glb_bytes": 3260408
+}
