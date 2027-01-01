@@ -183,11 +183,11 @@
   "worker": {
    "glb": "glb/worker.glb",
    "blend": "blend/worker.blend",
-   "bytes": 422716,
-   "polys": 2389,
-   "objects": 36,
+   "bytes": 492784,
+   "polys": 5953,
+   "objects": 47,
    "draco": true,
-   "render_seconds": 64.2,
+   "render_seconds": 36.7,
    "render": "renders/worker.png"
   },
   "interior": {
@@ -209,7 +209,17 @@
    "draco": true,
    "render_seconds": 77.8,
    "render": "renders/landscape.png"
+  },
+  "truck": {
+   "glb": "glb/truck.glb",
+   "blend": "blend/truck.blend",
+   "bytes": 779336,
+   "polys": 17617,
+   "objects": 208,
+   "draco": true,
+   "render_seconds": 47.2,
+   "render": "renders/truck.png"
   }
  },
- "total_glb_bytes": 3260408
+ "total_glb_bytes": 4109812
 }
