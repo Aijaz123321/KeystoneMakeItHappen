@@ -235,6 +235,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <div id="toast"></div>
 <div id="debugBar" class="glass hidden"><b>Debug</b><input type="range" id="debugSlider" min="0" max="100" value="38" step="1"><span id="debugLabel" class="num">38%</span></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Aijaz123321/KeystoneMakeItHappen@main/assets/vendor/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Aijaz123321/KeystoneMakeItHappen@main/assets/vendor/DRACOLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Aijaz123321/KeystoneMakeItHappen@main/assets/vendor/SkeletonUtils.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -377,7 +380,7 @@ let renderer,scene,camera,sun,hemi,skyMat,stars,houseGroup,parts=[],brickMesh,br
 let displayP=1,targetP=1,realRatio=1,previewMonths=0,previewing=false,currentSky="golden",style="courtyard";
 let camTheta=.5,camPhi=1.32,camDist=31,camTarget=new THREE.Vector3(0,3.55,0),autoOrbit=true,cinematic=0;
 let particles={},coins=[],windowMats=[],lampGlows=[],godRays=[],clouds=[],birds=[],butterflies=[],foreman3d,craneArm,pondMat,grassMat,holoRing,keysGroup,smokePuffs=[],workersGroup=null;
-let texLoaded=0,texTotal=15,fpsEMA=60,qualityLevel=2,lastFrame=performance.now(),clockT=0;
+let texLoaded=0,texTotal=19,fpsEMA=60,qualityLevel=2,lastFrame=performance.now(),clockT=0;
 const SKIES={dawn:{top:0x35507a,bot:0xf2b27a,sun:0xffc38a,sunI:1.15,hemi:.55,fog:0xe8b48c,ang:.5,elev:.22,stars:0},
  noon:{top:0x3f8fd2,bot:0xcfe8f2,sun:0xfff3dd,sunI:1.5,hemi:.85,fog:0xcfe0ea,ang:2.2,elev:1.05,stars:0},
  golden:{top:0x2c4a72,bot:0xf6a55c,sun:0xffb36b,sunI:1.35,hemi:.5,fog:0xe9a06b,ang:-.7,elev:.3,stars:.15},
@@ -424,7 +427,7 @@ function init3D(){
  sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-19;sun.shadow.camera.right=19;
  sun.shadow.camera.top=19;sun.shadow.camera.bottom=-19;sun.shadow.camera.far=140;sun.shadow.normalBias=.03;sun.shadow.bias=-.0004;scene.add(sun);scene.add(sun.target);
  const fill=new THREE.DirectionalLight(0x8fb8d8,.3);fill.position.set(-30,20,-20);scene.add(fill);
- buildWorld();applySky(skyFromSettings(),true);applyQuality();
+ buildWorld();applySky(skyFromSettings(),true);applyQuality();loadGLBs();setTimeout(()=>{const l=$("loader");if(l)l.classList.add("done")},12000);
  addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
  // drag orbit + wheel zoom
  let drag=null;c.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};autoOrbit=false});
@@ -543,7 +546,7 @@ function buildHouse(){
  survey.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineMat));
  houseGroup.add(survey);part(survey,0,0);
  // trench + soil piles (5%)
- const trench=new THREE.Group();
+ const trench=new THREE.Group();trench.name="trench";
  const tr=box(W+1.6,.5,D+1.6,MATS.soil,0,.12,0,trench);tr.receiveShadow=true;
  [[-6.5,3],[6.8,-2],[4,5.6],[-4,-5.8]].forEach((p,i)=>{
   const pile=new THREE.Mesh(new THREE.ConeGeometry(1.3,.95,9),MATS.soil);
@@ -1194,6 +1197,7 @@ function applyProgress(p){
  if(warm)warm.intensity=p>=.9?.95:0;
  const slab=houseGroup.getObjectByName("slab");
  if(slab)slab.material.roughness=lerp(.22,.95,clamp((p-.15)/.12,0,1)); // wet to dry
+ applyGLBProgress(p);
 }
 function applyQuality(){if(!renderer)return;const s=db.settings;
  let q=s.quality;if(q==="auto")q=qualityLevel>=2?"high":qualityLevel===1?"low":"low";
@@ -1216,7 +1220,7 @@ function rebuildStyle(newStyle){style=newStyle;
  while(houseGroup.children.length){const c=houseGroup.children.pop();
   c.traverse(o=>{if(o.geometry)o.geometry.dispose()});houseGroup.remove(c)}
  windowMats=windowMats.filter(m=>m!==_glass);lampGlows=[];godRays=godRays.filter(r=>r.parent===scene);
- buildHouse();buildGarden();buildProps();if(interiorGroup){scene.remove(interiorGroup);interiorGroup=null}applySky(currentSky);applyQuality();applyProgress(displayP)}
+ buildHouse();buildGarden();buildProps();if(interiorGroup){scene.remove(interiorGroup);interiorGroup=null}applySky(currentSky);applyQuality();setGLBStyle(style);applyProgress(displayP)}
 function loop(now){requestAnimationFrame(loop);
  const dt=Math.min(.05,(now-lastFrame)/1000);IN.dtReal=Math.min(.3,(now-lastFrame)/1000);lastFrame=now;clockT+=dt;
  if(document.hidden)return;
@@ -1243,18 +1247,20 @@ function loop(now){requestAnimationFrame(loop);
    camera.position.set(Math.sin(a)*r*.94,7.5+Math.sin(TL.t*12.56)*1.6,Math.cos(a)*r*.94);
    camera.lookAt(0,4.2,0)}}
  if(IN.on){IN.k=clamp(IN.k+(IN.dtReal||dt)*.3,0,1) /* real-time: door walk takes ~3.3s at any frame rate */;const k=IN.k,e=k*k*(3-2*k);
-  if(window.__doorPivot)window.__doorPivot.rotation.y=-clamp((k-.18)/.3,0,1)*1.85;
-  const from=new THREE.Vector3(0,2.5,15.5),mid=new THREE.Vector3(0,2.35,5.4),
+  const _dp=GLB.active&&GLB.doorPivot?GLB.doorPivot:window.__doorPivot;if(_dp)_dp.rotation.y=-clamp((k-.18)/.3,0,1)*1.85;
+  const _dx=GLB.active?GLB.doorX:0;const from=new THREE.Vector3(_dx,2.5,15.5),mid=new THREE.Vector3(_dx,2.35,5.4),
    to=new THREE.Vector3(-3.3,2.72,3.15); // eye-level corner: whole room, sofa 3/4, rug foreground
   const pos=e<.55?from.clone().lerp(mid,e/.55):mid.clone().lerp(to,(e-.55)/.45);
   camera.position.copy(pos);
-  const doorLook=new THREE.Vector3(0,2.45,3.75),roomLook=new THREE.Vector3(.65,1.5,-1.8);
+  const doorLook=new THREE.Vector3(_dx,2.45,3.75),roomLook=new THREE.Vector3(.65,1.5,-1.8);
   const lk=e<.55?doorLook:doorLook.clone().lerp(roomLook,clamp((e-.55)/.45,0,1));
   camera.lookAt(lk);
   const targetFov=innerWidth<760?68:55;
   if(Math.abs(camera.fov-targetFov)>.05){camera.fov+=(targetFov-camera.fov)*Math.min(1,(IN.dtReal||dt)*3);
    camera.updateProjectionMatrix()}}
  // life
+ if(GLB.cranePivot)GLB.cranePivot.rotation.y=Math.sin(clockT*.13)*.22;
+ if(GLB.mixerDrum)GLB.mixerDrum.rotation.y=clockT*2.4;
  if(craneArm){craneArm.rotation.y=.32+Math.sin(clockT*.13)*.17; // subtle swing, load over the walls
   const lift=(Math.sin(clockT*.4)+1)/2,load=craneArm.getObjectByName("craneLoad"),cab=craneArm.getObjectByName("craneCable");
   if(load)load.position.y=-5.1+lift*1.3; // gentle hoist, never floating free of the cable
@@ -1269,6 +1275,7 @@ function loop(now){requestAnimationFrame(loop);
   applyTL()}
  if(workersGroup&&!TL.on&&!IN.on&&!dreamPreview){
   workersGroup.visible=displayP>=.05&&displayP<.88;
+  if(GLB.crewGroup)GLB.crewGroup.visible=workersGroup.visible;
   if(workersGroup.visible)poseCrew(Math.min(displayP,.97),clockT*.045+.37)}
  const key=keysGroup?keysGroup.getObjectByName("goldKey"):null;
  if(key){key.rotation.y=clockT*1.4;key.position.y=2.5+Math.sin(clockT*2)*.12}
@@ -1302,6 +1309,211 @@ function loop(now){requestAnimationFrame(loop);
   c.m.position.copy(pos);c.m.rotation.y+=dt*9;c.m.rotation.x+=dt*6}
 
  renderer.render(scene,camera);
+}
+
+
+/* ================= BLENDER GLB ASSETS =================
+   Modular Blender models (Draco GLB, repo-streamed) replace the code-built
+   house / construction / crew when they load; the procedural build above
+   stays as the fallback if a GLB fails. Part visibility is a pure function
+   of display progress, mapped from the S<stage>_<part>_<order> names in
+   assets/glb/manifest.json. */
+const GLB={houses:{},construction:null,landscape:null,workerSrc:null,crew:[],mixers:[],
+ active:false,crewActive:false,loaded:0,style:null,doorPivot:null,doorX:0,cranePivot:null,mixerDrum:null};
+const GLB_SCALE={cottage:1.28,courtyard:1.2,modern:1.22};
+function glbStageAt(name){
+ const m=/^S(\d\d)_/.exec(name||"");if(!m)return null;
+ const st=+m[1],idx=parseInt((name.match(/_(\d+)(?:_|$)/)||[0,0])[1],10)||0;
+ const base={1:-1,2:.05,3:.15,4:.25,5:.42,6:.58,7:.4,8:.75,9:.86,10:.9,11:.9}[st];
+ if(base===undefined||base<0)return null;
+ let spread=.008;
+ if(st===4)spread=.016;                 // walls course by course
+ if(st===6)spread=.014;                 // roof rows cascade
+ if(st===8)spread=.01;
+ return Math.min(.97,base+(idx%14)*spread);
+}
+function prepGLB(root){
+ root.traverse(o=>{
+  if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
+   const at=glbStageAt(o.name);
+   o.userData.glbAt=at;o.userData.glbBaseY=o.position.y;
+   if(/^S01_ground/.test(o.name))o.userData.glbAt=null,o.visible=false;
+   if(/glass/.test(o.name)&&o.material&&o.material.emissive){
+    o.material=o.material.clone();o.material.emissive=new THREE.Color(0xffb36b);
+    o.material.emissiveIntensity=.55;windowMats.push(o.material)}
+   if(o.material&&/^Plaster/.test(o.material.name||"")&&!o.material.userData.warmed){
+    o.material=o.material.clone();o.material.userData.warmed=true;
+    o.material.color=new THREE.Color(0xe9c69c)}
+   if(/lantern/.test(o.name)&&o.material&&o.material.emissive){
+    o.material=o.material.clone();o.material.emissive=new THREE.Color(0xffc98a);
+    o.material.emissiveIntensity=.8}
+  }});
+ return root;
+}
+let _glbLoader=null;
+function glbLoader(){ // one shared decoder/worker pool for every GLB
+ if(_glbLoader)return _glbLoader;
+ const l=new THREE.GLTFLoader();
+ const d=new THREE.DRACOLoader();
+ d.setDecoderPath(REPO+"assets/vendor/draco/");
+ if(d.setWorkerLimit)d.setWorkerLimit(2);
+ l.setDRACOLoader(d);_glbLoader=l;return l;
+}
+function loadGLBFile(file){
+ return new Promise(resolve=>{
+  if(typeof THREE==="undefined"||!THREE.GLTFLoader){resolve(null);return}
+  const tryUrl=(url,fallback)=>glbLoader().load(url,g=>resolve(g),undefined,()=>{
+   if(fallback)tryUrl(RAW+"assets/glb/"+file,false);else resolve(null)});
+  tryUrl(REPO+"assets/glb/"+file,true);
+ });
+}
+function countGLB(){GLB.loaded++;texLoaded++;updateLoader()}
+async function loadGLBs(){
+ if(!scene)return;
+ const jobs=[
+  loadGLBHouse((goal()&&goal().style)||style).then(countGLB),
+  loadGLBFile("construction.glb").then(g=>{if(g)setupConstruction(g);countGLB()}),
+  loadGLBFile("worker.glb").then(g=>{if(g)setupWorkerCrew(g);countGLB()}),
+  loadGLBFile("landscape.glb").then(g=>{if(g)setupLandscape(g);countGLB()}),
+ ];
+ await Promise.all(jobs);
+ applyProgress(displayP);
+ // idle-preload the other styles so switching is instant
+ setTimeout(()=>{["cottage","courtyard","modern"].forEach(st=>{if(!GLB.houses[st])loadGLBHouse(st)})},4000);
+}
+async function loadGLBHouse(st){
+ if(GLB.houses[st]){setGLBStyle(st);return}
+ const g=await loadGLBFile(st+".glb");
+ if(!g)return;
+ const root=prepGLB(g.scene),sc=GLB_SCALE[st]||1.25;
+ root.scale.setScalar(sc);root.visible=false;scene.add(root);
+ GLB.houses[st]=root;
+ if(st===style)setGLBStyle(st);
+}
+function setGLBStyle(st){
+ GLB.style=st;
+ Object.entries(GLB.houses).forEach(([k,v])=>v.visible=(k===st));
+ const root=GLB.houses[st];
+ GLB.active=!!root;GLB.doorPivot=null;GLB.doorX=0;
+ if(root){
+  // hinge pivot for the carved door so Walk-inside swings it open
+  if(root.userData.doorPivot){GLB.doorPivot=root.userData.doorPivot;GLB.doorX=root.userData.doorX;GLB.doorPivot.visible=true}
+  const door=root.userData.doorPivot?null:root.getObjectByName("S08_door_front_001");
+  if(door){
+   const bb=new THREE.Box3().setFromObject(door),c=bb.getCenter(new THREE.Vector3());
+   GLB.doorX=c.x;
+   if(!root.userData.doorPivot){
+    const pivot=new THREE.Group();
+    pivot.position.set(bb.min.x,0,c.z);scene.add(pivot);
+    ["S08_door_front_001","S08_door_front_001_panel_0","S08_door_front_001_panel_1","S08_door_front_001_knob"]
+     .forEach(n=>{const o=root.getObjectByName(n);if(o)pivot.attach(o)});
+    root.userData.doorPivot=pivot;root.userData.doorX=GLB.doorX;
+   }
+   GLB.doorPivot=root.userData.doorPivot;
+   GLB.doorPivot.visible=true;
+  }
+ }
+ Object.values(GLB.houses).forEach(h=>{if(h.userData.doorPivot&&h!==root)h.userData.doorPivot.visible=false});
+ if(!root&&scene)loadGLBHouse(st);
+ applyProgress(displayP);
+}
+function setupConstruction(g){
+ const root=prepGLB(g.scene);
+ root.scale.set(1.25,1.05,1.25);root.position.set(-.5,0,3.1);scene.add(root);
+ GLB.construction=root;
+ // crane swing pivot at the mast
+ const pivot=new THREE.Group();pivot.position.set(-4.5,0,-1.5);root.add(pivot);
+ const craneParts=[];root.traverse(o=>{if(o.isMesh&&/^S07_crane_(jib|counter|tie|apex|cable|hook|load|cab)/.test(o.name))craneParts.push(o)});craneParts.forEach(o=>pivot.attach(o));
+ GLB.cranePivot=pivot;
+ GLB.mixerDrum=root.getObjectByName("S07_mixer_drum_001");
+}
+function setupLandscape(g){
+ const root=prepGLB(g.scene);
+ root.scale.setScalar(1.25);root.position.set(0,0,2.2);scene.add(root);
+ root.traverse(o=>{if(o.isMesh&&/^S10_(boundary|gate|path|pond|tree)/.test(o.name))o.visible=false,o.userData.glbAt=null});
+ GLB.landscape=root;
+}
+function setupWorkerCrew(g){
+ GLB.workerSrc=g;
+ const group=new THREE.Group();group.name="glbCrew";scene.add(group);
+ GLB.crew=[];GLB.mixers=[];
+ for(let i=0;i<6;i++){
+  const inst=THREE.SkeletonUtils.clone(g.scene);
+  inst.scale.setScalar(1.15);
+  const bricks=[],hammers=[];
+  inst.traverse(o=>{
+   if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
+    if(/^S01_ground/.test(o.name)||/^S07_brick_pile/.test(o.name))o.visible=false;
+    if(/^Worker_brick/.test(o.name)){bricks.push(o);o.scale.multiplyScalar(.8)}
+    if(/^Worker_hammer/.test(o.name))hammers.push(o);
+    if(/Worker_(torso|upperarm)/.test(o.name)&&o.material){
+     o.material=o.material.clone();
+     o.material.color=new THREE.Color(CREW_DEFS[i].shirt).lerp(new THREE.Color(0xffffff),.35)}
+   }});
+  const mixer=new THREE.AnimationMixer(inst);
+  const actions={};
+  g.animations.forEach(a=>{actions[a.name]=mixer.clipAction(a)});
+  group.add(inst);
+  GLB.crew.push({root:inst,actions,current:null,bricks,hammers});
+  GLB.mixers.push(mixer);
+ }
+ GLB.crewGroup=group;GLB.crewActive=true;
+ if(workersGroup)workersGroup.visible=false;
+}
+const GLB_ACTION={survey:"idle",dig:"dig",pour:"dig",level:"dig",lay:"lay-brick",
+ hammer:"hammer",fit:"hammer",paint:"paint",plant:"plant",wave:"wave",carry:"carry"};
+function poseGLBCrew(progress,phase){
+ const data=crewPoseData(progress,phase),phone=innerWidth<760;
+ if(GLB.crewGroup)GLB.crewGroup.visible=true;
+ data.forEach((d,i)=>{
+  const c=GLB.crew[i];if(!c)return;
+  c.root.visible=!(phone&&i>=4);
+  c.root.position.set(d.x,d.y,d.z);
+  c.root.rotation.y=d.heading+Math.PI; // GLB worker faces -z
+  const name=d.working?(GLB_ACTION[d.action]||"idle")
+   :(d.action==="carry"||d.action==="lay")&&!d.climbing?"carry":"walk";
+  const act=c.actions[name]||c.actions.idle;
+  if(act){
+   if(c.current!==act){if(c.current)c.current.stop();act.reset();act.play();c.current=act}
+   const dur=act.getClip().duration||2.04;
+   act.time=((phase*1.7+i*.37)%1)*dur;   // deterministic in phase: scrub-safe
+   GLB.mixers[i].update(0);
+  }
+  const showBricks=name==="carry"||name==="lay-brick";
+  c.bricks.forEach(b=>b.visible=showBricks);
+  c.hammers.forEach(h=>h.visible=name==="hammer");
+ });
+}
+function applyGLBProgress(p){
+ // procedural duplicates hide while the Blender house is on stage
+ if(houseGroup&&GLB.active){
+  // keep survey/trench/garden/beyond/trees/interior floor; hide every
+  // procedural duplicate of the Blender house, crane, scaffold and props.
+  // Opening frames stay only until the GLB windows/door arrive at 75%.
+  const keep=new Set(parts.filter(o=>o.userData.at>=.88).map(o=>o));
+  houseGroup.children.forEach(c=>{
+   if(c===brickMesh||c===tileMesh){c.visible=false;return}
+   if(keep.has(c)||c.name==="survey"||c.name==="trench"||c.name==="warmLight")return;
+   if(/^openingFrames/.test(c.name||"")){if(p>=.75)c.visible=false;return}
+   c.visible=false;
+  });
+ }
+ const roots=[GLB.houses[GLB.style],GLB.construction,GLB.landscape].filter(Boolean);
+ roots.forEach(root=>{
+  root.traverse(o=>{
+   if(!o.isMesh||o.userData.glbAt===null||o.userData.glbAt===undefined)return;
+   let at=o.userData.glbAt,until=Infinity;
+   if(root===GLB.construction){
+    if(/^S07_(crane|scaffold|ladder)/.test(o.name)){at=.40;until=.75}
+    else if(/^S02_/.test(o.name)){at=.05;until=.30}
+    else{at=.05;until=.88}
+   }
+   const t=clamp((p-at)/.03,0,1)*clamp(1-(p-until)/.04,0,1);
+   o.visible=t>0.01;
+   o.position.y=o.userData.glbBaseY+(1-spring(t))*1.1;
+  });
+ });
+ if(GLB.doorPivot)GLB.doorPivot.visible=GLB.active&&p>=.72;
 }
 
 /* ================= LIVING BUILD =================
@@ -1428,9 +1640,9 @@ function crewPoseData(progress,phase){
   if(stage.role==="survey"){spot={x:[-6,6,6,-6,0,3][i],z:[-5,-5,5,5,6.2,-6.2][i],y:0};action=i===0?"survey":"dig"}
   else if(stage.role==="pour"){spot={x:-4.5+i*1.8,z:5.15,y:0};action=i<2?"pour":"level"}
   else if(stage.role==="mason"){action=i<3?"lay":"carry";
-   if(progress>=.40&&i<2)spot={x:workX+(i-.5)*2.2,z:4.8,y:5.2}; // scaffold deck
+   if(progress>=.40&&i<2)spot=GLB.active?{x:clamp(workX+(i-.5)*2.2,-.6,2.6),z:4.35,y:4.42}:{x:workX+(i-.5)*2.2,z:4.8,y:5.2}; // scaffold deck
   }
-  else if(stage.role==="roof"){spot={x:-3.8+i*1.55,z:5.0,y:progress>=.6?5.2:0};action=i<3?"hammer":"carry"}
+  else if(stage.role==="roof"){spot={x:-3.8+i*1.55,z:5.0,y:progress>=.6?(GLB.active?4.42:5.2):0};if(GLB.active&&spot.y>0)spot.x=clamp(spot.x,-.6,2.6);action=i<3?"hammer":"carry"}
   else if(stage.role==="finish"){spot={x:[-2.9,2.9,0,-4.4,4.4,1.6][i],z:5.0,y:0};action=i===2?"paint":i<2?"fit":"paint"}
   else if(stage.role==="garden"){spot={x:[-8.6,8.6,-6.8,6.9,0,3.4][i],z:[5.4,6.8,8.6,9.4,9.8,8.2][i],y:0};action="plant"}
   else if(stage.role==="handover"){spot={x:-5+i*2,z:9.6,y:0};action="wave"}
@@ -1441,7 +1653,7 @@ function crewPoseData(progress,phase){
   else if(cyc<travel+dwell){u=1;working=true}
   else u=1-(cyc-travel-dwell)/travel;
   const pts=[pile,{x:pile.x,z:lane},{x:spot.x,z:lane}];
-  if(spot.y>0){pts.push({x:5.3,z:5.9,y:0});pts.push({x:5.3,z:4.8,y:spot.y});pts.push({x:spot.x,z:spot.z,y:spot.y})}
+  if(spot.y>0){const lx=GLB.active?3.4:5.3,lz=GLB.active?5.6:5.9;pts.push({x:lx,z:lz,y:0});pts.push({x:lx,z:spot.z,y:spot.y});pts.push({x:spot.x,z:spot.z,y:spot.y})}
   else pts.push({x:spot.x,z:spot.z,y:0});
   // arc-length walk
   let total=0;const segs=[];
@@ -1459,6 +1671,7 @@ function crewPoseData(progress,phase){
    stride:u*total*2.35,role:stage.role,label:stage.label})}
  return out}
 function poseCrew(progress,phase){
+ if(GLB.crewActive){poseGLBCrew(progress,phase);return}
  if(!crew.length)return;
  const data=crewPoseData(progress,phase),phone=innerWidth<760;
  data.forEach((d,i)=>{const w=crew[i];if(!w)return;
@@ -1550,7 +1763,7 @@ function snapCamera(){camTheta=.5;camPhi=1.32;camDist=innerWidth<760?33:26;
  if(camera)camera.position.set(Math.sin(camTheta)*Math.sin(camPhi)*camDist,Math.cos(camPhi)*camDist+camTarget.y,Math.cos(camTheta)*Math.sin(camPhi)*camDist)}
 function startDreamPreview(){snapCamera();exitTL(true);exitInside(true);
  dreamPreview=true;displayP=1;targetP=1;applyProgress(1);
- if(workersGroup)workersGroup.visible=false;
+ if(workersGroup)workersGroup.visible=false;if(GLB.crewGroup)GLB.crewGroup.visible=false;
  show("previewBanner",true);applySky("golden");
  $("stageName").textContent="Dream Preview — finished home";
  toast("PREVIEW: this is the finished home you are saving toward")}
@@ -1734,12 +1947,12 @@ function startInside(){const g=goal();if(!g||!dashboard(g).funded){
  drawDreamCard();interiorGroup.visible=true;
  IN.on=true;IN.k=0;show("insideBar",true);
  $("dock").classList.add("hidden");$("stats").classList.add("hidden");
- if(workersGroup)workersGroup.visible=false;
+ if(workersGroup)workersGroup.visible=false;if(GLB.crewGroup)GLB.crewGroup.visible=false;
  toast("Through the carved door — welcome home")}
 function exitInside(silent){if(!IN.on)return;IN.on=false;
  if(camera&&camera.fov!==35){camera.fov=35;camera.updateProjectionMatrix()}
  if(interiorGroup)interiorGroup.visible=false;
- if(window.__doorPivot)window.__doorPivot.rotation.y=0;
+ if(window.__doorPivot)window.__doorPivot.rotation.y=0;if(GLB.doorPivot)GLB.doorPivot.rotation.y=0;
  show("insideBar",false);snapCamera();$("dock").classList.remove("hidden");$("stats").classList.remove("hidden");
  if(!silent)refreshAll(true)}
 /* ---- video export ---- */
@@ -2151,7 +2364,7 @@ window.Keystone={forecast,monthlyNeeded,dashboard,getDisplayProgress,syncFunding
  openTab:t=>{activeTab=t;$("drawer").classList.remove("closed");renderDrawer()},
  openSettings:()=>{renderSettings();show("settingsModal",true)},
  startTL,exitTL,startDreamPreview,exitDreamPreview,startInside,exitInside,recordTimelapse,
- crewPoseData,parts:()=>modularParts,tlState:()=>({on:TL.on,t:TL.t,cap:TL.cap,progress:tlProgress(),cam:TL.cam,speed:TL.speed}),
+ crewPoseData,parts:()=>modularParts,glbState:()=>({active:GLB.active,crewActive:GLB.crewActive,loaded:GLB.loaded,style:GLB.style,doorX:GLB.doorX}),tlState:()=>({on:TL.on,t:TL.t,cap:TL.cap,progress:tlProgress(),cam:TL.cam,speed:TL.speed}),
  setTL:(t,cam)=>{if(!TL.on)startTL(t);TL.t=t;if(cam)TL.cam=cam;TL.playing=false;applyTL()},
  dreamState:()=>dreamPreview,insideState:()=>({on:IN.on,k:IN.k}),setInside:k=>{IN.k=k},
  deposit:(amt,type)=>{const g=goal();const before=dashboard(g);
